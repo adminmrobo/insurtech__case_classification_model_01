@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it1_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Bu til versiyasi hali tayyorlanmoqda ('+l+'). Koreys versiyasini koʻrsatyapman.'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Til versiyasi fayli topilmadi: '+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli</title>
+<meta name="description" content="AI (sun'iy intellekt) x Biznes #1 Insurtech_01_tasniflash_modeli — 63,326 ta sayohat sug'urtasi yozuvi asosida da'vo qiluvchi mijozlarni ajratadigan tasniflash modelini olti qismda tugmalar bosib o'rganadigan interaktiv qo'llanma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli">
+<meta name="dc.title" content="AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Insurtech #1</a><div class="links"><a href="#crew">Qahramonlar</a><a href="#data">Umumiy maʼlumot</a><a href="#map">Tadqiqot xaritasi</a><a href="#how">Qanday koʻrish</a><a href="answers.html">O'qituvchi uchun javoblar</a></div><select id="lang-sel" aria-label="Tilni tanlang" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><img class="keyvis" src="assets/hero.webp" alt="Aeroport sayohat sugʻurtasi stolining yordamchisi, AbaBot, Doktor va meva pashshasi tadqiqotchisi. Ekranda koʻk nuqtalar orasida bir nechta toʻq sariq nuqtalar" width="1100" height="320">
+<p class="kicker">AI x BUSINESS #1 · INSURTECH 01 · CLASSIFICATION</p><h1>AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli</h1>
+<p class="lead">Sug'urta kompaniyasining zarar boshqarmasida to'plangan 63,326 ta sayohat sug'urtasi yozuvi asosida, sug'urta puli da'vo qiladigan mijozlarni oldindan ajratadigan <b>tasniflash modeli</b>ni noldan yaratamiz. Ma'lumotlarni tozalash → beshta modelni solishtirish → chegara va xarajat → eng yaxshi modelni shartli operatorlarga o'tkazish → maydonda ishlatiladigan hukm ilovasigacha — olti qismning hammasini tugmalar bosib kuzatish mumkin, va xuddi shu kodni Colab'da to'g'ridan-to'g'ri ishga tushirish mumkin.</p>
+<p class="bigq">Faqat sayohat sugʻurtasi roʻyxatga olish maʼlumotiga qarab, sugʻurta toʻlovi soʻraydigan mijozlarni oldindan aniqlash mumkinmi?</p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="smile" aria-hidden="true"><img src="assets/av_bomi_smile.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Yordamchi</b><p>Salom, men Doktor laboratoriyasining yordamchisiman. Bugungi vazifa — “kim sugʻurta toʻlovi soʻrashini oldindan bilish”. Buning iloji bormi?</p></div></div><div class="say robo robo-w" id="robo-i" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>AbaBot</b><p data-rs="idle">Bip. Men AbaBot (hisob choti). Hisob donalari tebransa ham pul olmayman. 6-qismda siz yaratgan qoidalar bilan qaror qilaman.</p><p data-rs="thinking" hidden>Bip-bip, tekshirilmoqda…</p><p data-rs="wrong" hidden>Da'vo qiluvchi mijozni oʻtkazib yubordik!</p><p data-rs="confused" hidden>Qaror kutilmoqda…</p><p data-rs="success" hidden>Da'vo xavfi bor mijoz topildi!</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Doktor<span class="npc" title="NPC">NPC</span></b><p>(qoʻlini koʻtaradi) …raqamlarni doim asos chizigʻi bilan birga koʻramiz. Birinchi qismda shu sababni koʻrsatamiz.</p></div></div><div class="say fly"><div class="av" data-face="front" aria-hidden="true"><img src="assets/av_fly_front.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Meva pashshasi tadqiqotchisi</b><p>Men meva pashshasi tadqiqotchisiman. Avval tajriba obyekti edim, endi esa lavozimga koʻtarildim.</p></div></div></div>
+<div class="btns"><a class="btn primary" href="1_claim_question.html">1-qismdan boshlash</a><a class="btn" href="#map">Barcha boblar</a><a class="btn" href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">Maʼlumot CSV</a></div>
+<p class="byline">Matn · Ahn Sangsun (M-Robo kompaniyasi rahbari) · CC BY-NC 4.0</p></div></header><section class="part" id="crew"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">♥</div><h2>Jamoa<span class="en">The crew</span></h2><p>Rasmni bosib qiyofani almashtiring. Har bir bo'limning suhbatida bu rasmlar chiqadi.</p></div><div class="body"><div class="crewgrid"><div class="card crew bomi"><div class="faces"><div class="cf on" data-face="smile"><img src="assets/bomi_smile.webp" alt="Yordamchi · tabassum" width="320" height="440" loading="lazy"></div><div class="cf" data-face="curious"><img src="assets/bomi_curious.webp" alt="Yordamchi · qiziqish" width="320" height="440" loading="lazy"></div><div class="cf" data-face="surprised"><img src="assets/bomi_surprised.webp" alt="Yordamchi · hayrat" width="320" height="440" loading="lazy"></div><div class="cf" data-face="worried"><img src="assets/bomi_worried.webp" alt="Yordamchi · xijolat" width="320" height="440" loading="lazy"></div><div class="cf" data-face="proud"><img src="assets/bomi_proud.webp" alt="Yordamchi · faxr" width="320" height="440" loading="lazy"></div></div><h3>Yordamchi · doktor laboratoriyasining yordamchisi</h3>
+<p><span class="tagx">Vazifa</span> O‘quvchi o‘rniga &quot;Nega?&quot; deb so‘raydi va doktor gapiga birinchi bo‘lib javob beradi</p><p><span class="tagx">Xarakteri</span> Raqamdan avval mijoz yuzini eslaydigan yordamchi. Qiziqsa chidamaydi, doktor bir gapni takrorlasa darhol “Yana-chi?” deydi.</p><p class="cline">“Aniqlik 98%, lekin da'vo qilgan bitta mijozni ham topa olmadi?… Doktor, yana bazaviy chiziqmi?”</p>
+<div class="moods" role="group" aria-label="Yordamchining qiyofasini almashtirish"><button data-fb="smile" aria-pressed="true" title="Tabassum"><img src="assets/av_bomi_smile.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="curious" aria-pressed="false" title="Qiziqish"><img src="assets/av_bomi_curious.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="surprised" aria-pressed="false" title="Hayrat"><img src="assets/av_bomi_surprised.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="worried" aria-pressed="false" title="Noqulaylik"><img src="assets/av_bomi_worried.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="proud" aria-pressed="false" title="Mamnunlik"><img src="assets/av_bomi_proud.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew actuary"><div class="faces"><div class="cf on" data-face="front"><img src="assets/actuary_front.webp" alt="Doktor · old tomoni" width="320" height="440" loading="lazy"></div><div class="cf" data-face="explain"><img src="assets/actuary_explain.webp" alt="Doktor · tushuntirish" width="320" height="440" loading="lazy"></div><div class="cf" data-face="calc"><img src="assets/actuary_calc.webp" alt="Doktor · hisob" width="320" height="440" loading="lazy"></div><div class="cf" data-face="note"><img src="assets/actuary_note.webp" alt="Doktor · yozuv" width="320" height="440" loading="lazy"></div></div><h3>Doktor<span class="npc" title="NPC">NPC</span> · Maʼlumot tadqiqot markazi doktori</h3>
+<p><span class="tagx">Vazifasi</span> Oʻxshatish va haqiqiy raqamlar bilan tushuntiradi, bo'lim oxirida asosiy uch qatorni xulosa qiladi</p><p><span class="tagx">Xarakteri</span> Markaz xonasida doim turadigan NPC. Har safar gapirganda bir xil qoidani sokin takrorlaydi. Bir kaftini koʻtarsa tushuntirish boshlanadi.</p><p class="cline">“(Gaplashdi) …Bu raqam, avval bazaviy chiziqqa qarang. (Yana gaplashdi) …Avval bazaviy chiziqqa qarang.”</p>
+<div class="moods" role="group" aria-label="Doktorning qiyofasini almashtirish"><button data-fb="front" aria-pressed="true" title="Old tomoni"><img src="assets/av_actuary_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="explain" aria-pressed="false" title="Tushuntirish"><img src="assets/av_actuary_explain.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="calc" aria-pressed="false" title="Hisob"><img src="assets/av_actuary_calc.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="note" aria-pressed="false" title="Yozuv"><img src="assets/av_actuary_note.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew fly"><div class="faces"><div class="cf on" data-face="front"><img src="assets/fly_front.webp" alt="Meva pashshasi tadqiqotchisi · old tomoni" width="320" height="440" loading="lazy"></div><div class="cf" data-face="side"><img src="assets/fly_side.webp" alt="Meva pashshasi tadqiqotchisi · yon tomoni" width="320" height="440" loading="lazy"></div><div class="cf" data-face="idea"><img src="assets/fly_idea.webp" alt="Meva pashshasi tadqiqotchisi · ilhomlangan" width="320" height="440" loading="lazy"></div><div class="cf" data-face="cry"><img src="assets/fly_cry.webp" alt="Meva pashshasi tadqiqotchisi · yig'lamsirash" width="320" height="440" loading="lazy"></div></div><h3>Meva pashshasi tadqiqotchisi · keyingi savol mas'uli</h3>
+<p><span class="tagx">Vazifasi</span> Har bo'lim oxirida keyingi bo'lim savolini beradi</p><p><span class="tagx">Xarakteri</span> Asli tajriba obyekti edi, endi tadqiqotchi boʻldi. Qisqa va bema'ni koʻringani bilan savollari doim nishonga tegadi.</p><p class="cline">“Shu qoidani qog'ozga yozib bo'ladimi?”</p>
+<div class="moods" role="group" aria-label="Meva pashshasi tadqiqotchisining qiyofasini almashtirish"><button data-fb="front" aria-pressed="true" title="Old tomoni"><img src="assets/av_fly_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="side" aria-pressed="false" title="Yon tomoni"><img src="assets/av_fly_side.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="idea" aria-pressed="false" title="Ilhomlangan"><img src="assets/av_fly_idea.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="cry" aria-pressed="false" title="Yig'lamsirash"><img src="assets/av_fly_cry.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew robo"><div class="faces"><div class="cf on" data-face="idle"><img src="assets/robo_idle.webp" alt="AbaBot · kutish" width="320" height="440" loading="lazy"></div><div class="cf" data-face="thinking"><img src="assets/robo_thinking.webp" alt="AbaBot · tekshiruvda" width="320" height="440" loading="lazy"></div><div class="cf" data-face="wrong"><img src="assets/robo_wrong.webp" alt="AbaBot · o'tkazib yubordi" width="320" height="440" loading="lazy"></div><div class="cf" data-face="confused"><img src="assets/robo_confused.webp" alt="AbaBot · hukm kutilmoqda" width="320" height="440" loading="lazy"></div><div class="cf" data-face="success"><img src="assets/robo_success.webp" alt="AbaBot · da'vo aniqlandi" width="320" height="440" loading="lazy"></div></div><h3>AbaBot · AbaBot · hukm robot (holat belgisi)</h3>
+<p><span class="tagx">Vazifasi</span> Hozirgi model holatini yuz displeyi orqali koʻrsatadi</p><p><span class="tagx">Xarakteri</span> Bip-bip. Schyotlarni surib turadi, lekin pul olmaydi. “Xarajat” degan soʻz chiqsa chiroq yonadi, da'vo qilgan mijozni o'tkazib yuborsa displey qizaradi.</p><p class="cline">“Bip-bip, tekshiruv… Da'vo xavfi bor mijoz topildi!”</p>
+<div class="moods" role="group" aria-label="AbaBotning qiyofasini almashtirish"><button data-fb="idle" aria-pressed="true" title="Kutish"><img src="assets/av_robo_idle.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="thinking" aria-pressed="false" title="Tekshiruvda"><img src="assets/av_robo_thinking.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="wrong" aria-pressed="false" title="O'tkazib yubordi"><img src="assets/av_robo_wrong.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="confused" aria-pressed="false" title="Hukm kutilmoqda"><img src="assets/av_robo_confused.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="success" aria-pressed="false" title="Da'vo aniqlandi"><img src="assets/av_robo_success.webp" alt="" width="36" height="36" loading="lazy"></button></div></div></div></div></div></section><section class="part" id="data"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">◆</div><h2>Umumiy maʼlumot<span class="en">The shared data</span></h2><p>Sayohat sug'urtasi yozuvi 63,326 ta, bashorat qilinadigani — sug'urta puli da'vo qilinganmi yoki yo'qmi.</p></div><div class="body"><p>Barcha boblar bir xil maʼlumot va bir xil oʻquv/sinov boʻlinishidan foydalanadi. Bu <b>ochiq oʻquv uchun haqiqiy maʼlumot</b>, sun'iy maʼlumot yaratilmaydi va qatorlar koʻpaytirilmaydi.</p>
+<div class="tblwrap"><table><thead><tr><th>Tur</th><th>Javob (Claim)</th><th class="r">Mijozlar soni</th><th class="r">Oʻrtacha sugʻurta muddati</th><th class="r">Oʻrtacha sof savdo</th><th class="r">Oʻrtacha komissiya</th><th>Seriyadagi roli</th></tr></thead><tbody>
+<tr><td>Da'vo qilmagan mijozlar</td><td>No</td><td class="r">62,399</td><td class="r">47.5 kun</td><td class="r">39.9</td><td class="r">9.5</td><td>98.5% — bazaviy chiziqni “hammasi Yo'q” deb javob berishga majbur qiladigan tomon</td></tr>
+<tr><td>Da'vo qilgan mijozlar</td><td>Yes</td><td class="r">927</td><td class="r">110.8 kun</td><td class="r">94.1</td><td class="r">25.7</td><td>1.46% — topish kerak bo'lgan tomon</td></tr></tbody></table></div>
+<div class="cols"><div class="card"><h3>Umumiy koordinata tekisligi</h3><p>Gorizontal = sugʻurta muddati (logarifmik shkala), vertikal = sof savdo. 1, 3 va 5-boblardagi rasmlar shu tekislikda chiziladi. Bu tekislikda da'vo qilgan mijozlar aralashgan holda turadi.</p></div>
+<div class="card"><h3>Yashirin kalit</h3><p>Sotuv nuqtasi <b>C2B</b>. Barcha mijozlarning 13.1% (8,267 kishi), lekin da'vo darajasi 6.6% — qolgan sotuv nuqtalaridagi (0.7%) taxminan 10 barobar. Yassi jadvalda bo'lmagan bu ma'lumot 5-qismdagi hukm qo'llanmasining birinchi savoliga aylanadi.</p></div>
+<div class="card"><h3>Asos chizigʻi</h3><p>Hammasiga “da'vo yoʻq” deb javob berish. Sinov maʼlumotida aniqlik <b>98.5%</b>, eslab qolish <b>0%</b>. Har bir koʻrsatkich shu raqam bilan birga oʻqiladi.</p></div></div>
+<p class="cap">Maʼlumot: Travel Insurance ochiq oʻquv maʼlumoti (<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">asl CSV</a>) · oʻquv 50,660 / sinov 12,666 (qatlamli 80:20, random_state=42, <a href="data/split.csv">data/split.csv</a>) · qayta ishlash qoidalari 2-bobda, kod: <a href="code/common.py">code/common.py</a></p></div></div></section><section class="part" id="map"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">★</div><h2>Tadqiqot xaritasi: olti bob<span class="en">Research map</span></h2><p>Oldingi bobda toʻxtagan savol keyingi bobning boshlanish nuqtasi.</p></div><div class="body"><div class="guide"><span style="--c:var(--core)">Prinsip</span><span style="--c:var(--data)">Samaradorlik · maʼlumot</span><span style="--c:var(--seq)">Bevosita tajriba</span></div>
+<div class="stops"><a class="card stop" href="1_claim_question.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c1.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">1-BOB · tushuntirish · prinsip</span><h3>Da'vo 1.5%: aniqlik tuzogʻi</h3><p class="cap">63,326 tadan 927 tasi da'vo. Hech narsa qilmasangiz ham aniqlik 98.5% chiqishining sababi va buning o'rniga qarash kerak bo'lgan raqamlar.</p><p><span class="tagx">Nimalarni sinang</span> Qoida tugmalarini almashtirib, aniqlik va eslab qolish qanday teskari harakat qilishini koʻring</p></a><a class="card stop" href="2_data_cleaning.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c2.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">2-BOB · usul · samaradorlik · maʼlumot</span><h3>Oʻchirmang, tuzating: boʻsh qiymatlar va chetga chiquvchilar</h3><p class="cap">Gender 71% boʻsh, 118 yoshli 984 mijoz. Oʻchirish, toʻldirish yoki kategoriyani saqlashdan qaysi biri toʻgʻri ekanini raqam bilan tanlang.</p><p><span class="tagx">Nimalarni sinang</span> Boʻsh qiymatlarni hal qilish usulini va IQR vaznini almashtirib, qolgan qatorlar va da'vo ulushini solishtiring</p></a><a class="card stop" href="3_five_models.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c3.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">3-BOB · animatsiyali · prinsip</span><h3>Besh model, besh chegara</h3><p class="cap">KNN · SVC · chiziqli SVM · logistik · qaror daraxti bir tekislikda bir vaqtda oʻrgatilib, chegara shakllari solishtiriladi.</p><p><span class="tagx">Nimalarni sinang</span> Ijrochi bilan murakkablikni oshirib, besh modelning chegarasi qanday oʻzgarishini koʻring</p></a><a class="card stop" href="4_threshold_lab.html" style="--kc:var(--seq);text-decoration:none;color:inherit"><img class="pic" src="assets/c4.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">4-BOB · laboratoriya · bevosita tajriba</span><h3>Chegara va xarajat laboratoriyasi</h3><p class="cap">Necha foiz mijozni tekshirish va o'tkazib yuborilgan bitta da'voning narxi qancha ekanini sozlab, eng yaxshi nuqtani toping.</p><p><span class="tagx">Nimalarni sinang</span> Sozlagichlarni birma-bir oʻzgartirib, tajriba jadvali bilan solishtiring</p></a><a class="card stop" href="5_surrogate_tree.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c5.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">5-BOB · tushuntirish · prinsip</span><h3>Eng yaxshi modelga taqlid qiluvchi daraxt</h3><p class="cap">Logistik hukmni javob deb olib daraxt oʻrgatilsa, 14 ta qoida bilan xuddi shunday 95.6% hukm chiqadi.</p><p><span class="tagx">Nimalarni sinang</span> Daraxt chuqurligi va qoidalar sonini oʻzgartirib, sodiqlik bilan oʻqilishning muvozanatini toping</p></a><a class="card stop" href="6_judge_app.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c6.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">6-BOB · yakun · samaradorlik · maʼlumot</span><h3>Qo‘llanma hukm: da’vo hukm ilovasi</h3><p class="cap">Joylashtirishning 4 ta usulini solishtiramiz va 14 ta qoida bilan hukm chiqaradigan ilovani 12,666 ta test ma'lumotida tekshiramiz.</p><p><span class="tagx">Nimalarni sinang</span> Mijoz maʼlumotini kiritib hukm asosini koʻring va noutbuk bilan 100% mos kelishini tekshiring</p></a></div><h3>Boblarni bogʻlovchi savollar</h3><ul><li><b>1 → 2</b> · Jins ustunining 71% boʻsh-ku? Oʻchiramizmi, toʻldiramizmi?</li><li><b>2 → 3</b> · Maʼlumot tozalandi, endi nechta model olib kelamiz?</li><li><b>3 → 4</b> · Chegara 0.5ni kim belgiladi? 0.4 qilsak boʻlmaydimi?</li><li><b>4 → 5</b> · Bu hukmni hisob-kitobsiz, bir varaq qogʻozda qilsa boʻladimi?</li><li><b>5 → 6</b> · Qogʻozni ilovaga aylantirsak tamom-mi? Server-chi? Internet uzilsa-chi?</li></ul></div></div></section><section class="part" id="how"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">?</div><h2>Qanday koʻrish kerak<span class="en">How to use</span></h2><p>Birinchi marta kelganlar uchun qoʻllanma.</p></div><div class="body"><ul><li><b>Faqat tugmalarni bosing:</b> Barcha rasm va jadvallar tugma va sürgichlar bilan harakatlanadi. Kodni bilmasangiz ham oxirigacha koʻrishingiz mumkin.</li>
+<li><b>Raqamlarni qanday oʻqish:</b> Barcha ballar bazaviy chiziq (“hammasi da'vo yoʻq”: aniqlik 98.5%, eslab qolish 0%) bilan birga oʻqiladi. Sinov maʼlumotida da'vo qilgan mijozlar 185 ta, shuning uchun bir kishi 0.5 foiz bandga teng.</li>
+<li><b>Colab’da ishga tushirish:</b> Har bir bobning “Amaliyotga ulash” kod qutisidan .py yoki .ipynb ni olib, Colab’da ishga tushiring. Boshlovchi (e) variant funksiya, sikl va chekintirishsiz, rasmiy kod (f) umumiy common.py ni ishlatadi.</li>
+<li><b>Sahifadagi raqamlar:</b> Hammasi rasmiy kodni haqiqatan bajarish natijasi. Brauzerdagi rasmlarda 2 ta xususiyatdan foydalanadigan tekislik sodda model ekani oʻsha joyda aytilgan.</li>
+<li><b>Oʻqituvchi boʻlsangiz:</b> Har bob oxirida “Oʻqituvchi uchun javoblar” havolasida javoblar, baholash mezonlari, boʻlimma-boʻlim ma'ruza matnlari va tajriba vazifasi namunalari bor.</li>
+<li><b>Telefon:</b> Hammasini koʻrish mumkin, lekin 3-bob (besh model bir vaqtda) va 4-bob (laboratoriya) uchun kompyuter ekrani tavsiya etiladi.</li></ul></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik moslik, da'volar va ochiq savollar bir joyga yigʻilgan. Qidiring, bandni bosib qoʻshnilar aloqasini koʻring va "Matnga qaytish" orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "uz": "Aniqlik"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "uz": "Toʻgʻri topilgan ulush. Nomutanosib maʼlumotda aldash oson."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "uz": "Taʼlim"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/accuracy-paradox", "type": "Concept", "label": {"ko": "정확도의 함정", "en": "Accuracy paradox", "uz": "Aniqlik tuzogʻi"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다", "uz": "Musbat kam boʻlsa, hammasini manfiy deb aytsangiz ham aniqlik yuqori chiqadi, shuning uchun faqat aniqlikka qarab modelni tanlab boʻlmaydi"}}, {"id": "lab:concept/compensation", "type": "Concept", "label": {"ko": "보상", "en": "Compensation", "uz": "Zaxira"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:metric/recall", "type": "Metric", "label": {"ko": "재현율", "en": "Recall", "uz": "Qamrov"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 불량 중 잡은 비율.", "uz": "Haqiqiy nuqsonlardan ushlangan ulush."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "uz": "Aniqlik va yoʻqotish koʻrsatkichlari"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "uz": "Taʼlim"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/compensation", "type": "Topic", "label": {"ko": "보상", "en": "Compensation", "uz": "Zaxira"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/precision-recall", "type": "Topic", "label": {"ko": "정밀도·재현율", "en": "Precision and recall", "uz": "Aniqlik va qamrov"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#how", "confidence": "medium"}, {"s": "lab:concept/accuracy-paradox", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/compensation", "p": "lab:broader", "o": "lab:topic/compensation", "anchor": "#how", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#data", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/accuracy-paradox"},{"@id":"lab:concept/compensation"},{"@id":"lab:metric/recall"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/accuracy-paradox","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정확도의 함정","@language":"ko"},{"@value":"Accuracy paradox","@language":"en"}],"skos:definition":[{"@value":"양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/compensation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Compensation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/compensation"}],"skos:broader":[{"@id":"lab:topic/compensation"}]},{"@id":"lab:metric/recall","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재현율","@language":"ko"},{"@value":"Recall","@language":"en"}],"skos:definition":[{"@value":"실제 불량 중 잡은 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/compensation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Compensation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/precision-recall","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도·재현율","@language":"ko"},{"@value":"Precision and recall","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli", "number": "09", "series": "AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/training-development", "lab:concept/accuracy-paradox", "lab:concept/compensation", "lab:metric/recall"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli. AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli, v1.1.", "title_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델", "suggestedCitation_ko": "안상선 (2026). AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델. AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>AI(sun'iy intellekt) x Biznes #1 Insurtech_01_tasnif modeli</b> · Matn · Ahn Sangsun (M-Robo kompaniyasi rahbari)</p><p><b>Tushuntirish uchun model ekanligi:</b> Bu seriya ochiq o'quv uchun sayohat sug'urtasi ma'lumotini (63,326 yozuv) aynan shunday ishlatadi. Soxta ma'lumot yaratilmaydi va ma'lumot kengaytirilmaydi. Brauzer amaliyoti o'quv amalga oshirilishi bo'lgani uchun rasmiy kod va raqamlar biroz farq qilishi mumkin; bunday holatlar o'sha joyda ko'rsatiladi.</p><p><b>Ogohlantirish:</b> oʻquv maqsadidagi misol boʻlib, sugʻurtaga kirish, sugʻurta haqi yoki toʻlov boʻyicha maslahat emas. Haqiqiy sugʻurta tekshiruvi va sugʻurta haqini hisoblash nazorat qoidalari va aktuar mezonlariga boʻysunadi. Maʼlum guruhlarga nisbatan noqulay belgilar (masalan, jins yoki yosh) ishlatish taqiqlangan yoki cheklangan boʻlishi mumkin.</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a> — manbaga havola namunasi: “AI(sun'iy intellekt) x Biznes #1 Insurtech_01_Tasnif modeli, matn · Ahn Sangsun (M-Robo kompaniyasi rahbari), CC BY-NC 4.0”</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-01/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>To\'g\'ri javob.</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>Yana bir oʻylab koʻring.</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Nusxalandi';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Oʻzingiz tanlab nusxalang'})}catch(e){btn.textContent='Oʻzingiz tanlab nusxalang'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# Umumiy kodni yuklab olish (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">Hukm: da'vo yoʻq</div><div class="h">Hukm: da'vo xavfi</div>\n <div class="h rh">Haqiqatda da'vo yoʻq</div><div class="c ok"><b>${nf(m.tn)}</b><span>Oʻtkazildi</span></div><div class="c"><b>${nf(m.fp)}</b><span>Qoʻshimcha tekshiruv (yolgʻon signal)</span></div>\n <div class="h rh">Haqiqatda da'vo</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ Oʻtkazib yuborilgan da'vo</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>Topilgan da'vo</span></div>`}
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

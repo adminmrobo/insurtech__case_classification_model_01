@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "2_data_cleaning.html", "en": "2_data_cleaning.en.html", "zh": "2_data_cleaning.zh.html", "ja": "2_data_cleaning.ja.html", "uz": "2_data_cleaning.uz.html", "ru": "2_data_cleaning.ru.html", "vi": "2_data_cleaning.vi.html"}, "cur": "ja", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it1_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='この言語版はまだ準備中です（'+l+'）。韓国語版をご覧ください。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='言語版ファイルが見つかりませんでした：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2編・消さずに直す：欠損値と外れ値 | インシュアテック #1</title>
+<meta name="description" content="AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル 2編。Genderの71%が欠損、118歳の顧客984人。削除・代入・カテゴリ維持のどれが正しいかを数字で選びます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="2編・消さずに直す：欠損値と外れ値 | インシュアテック #1">
+<meta name="dc.title" content="2編・消さずに直す：欠損値と外れ値 | インシュアテック #1">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="2_data_cleaning.html"><link rel="alternate" hreflang="en" href="2_data_cleaning.en.html"><link rel="alternate" hreflang="zh-CN" href="2_data_cleaning.zh.html"><link rel="alternate" hreflang="ja" href="2_data_cleaning.ja.html"><link rel="alternate" hreflang="uz" href="2_data_cleaning.uz.html"><link rel="alternate" hreflang="ru" href="2_data_cleaning.ru.html"><link rel="alternate" hreflang="vi" href="2_data_cleaning.vi.html"><link rel="alternate" hreflang="x-default" href="2_data_cleaning.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">インシュアテック #1<b>· 2</b></a><div class="links"><a href="#start">出発点</a><a href="#m1">欠損値</a><a href="#m2">外れ値の発見</a><a href="#m3">外れ値の修正</a><a href="#m4">不均衡</a><a href="#checklist">チェックリスト</a><a href="#check">確認問題</a><a href="#practice">コード</a><a href="#prompt">プロンプト</a><a href="#glossary">用語</a><a href="answers.html#a2">教育者用の正解</a></div><select id="lang-sel" aria-label="言語を選択" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="シリーズ回一覧"><a href="1_claim_question.html" class="">1 正解率の罠</a><a href="2_data_cleaning.html" class="on" aria-current="page">2 欠損値・外れ値</a><a href="3_five_models.html" class="">3 モデル五つ</a><a href="4_threshold_lab.html" class="">4 閾値実験室</a><a href="5_surrogate_tree.html" class="">5 代理モデル</a><a href="6_judge_app.html" class="">6 判定アプリ</a></div><p class="kicker">EPISODE 2 · 方法型 · Missing values &amp; outliers</p>
+<h1>消さずに直す：欠損値と外れ値</h1><p class="lead">元データには空欄（性別71%）と、あり得ない値（保険期間−2日、年齢118歳）が混ざっています。いちばん簡単な処理は消すことですが、消すと情報も一緒に消えます。今回は<b>消さずに直す</b>4つの方法を数字で比べて選びます。</p><div class="chat"><div class="say bomi"><div class="av" data-face="curious" aria-hidden="true"><img src="assets/av_bomi_curious.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>空欄は、そのまま消せば済むんじゃないですか？</p></div></div><div class="say robo"><div class="av" data-face="thinking" aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p>ピピッ。「削除」ボタンを見つけました。押しますか？ 押しますか？</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>（手のひらを挙げる）……性別の欄を基準に消すと、63,326人のうち45,107人が消えます。消えていく人たちがどんな顧客なのかを先に見ましょう。</p></div></div></div><p class="byline">執筆 · 安相善（(株)M-Robo 代表） · AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル</p><div class="guide"><span style="--c:var(--c-claim)">修正前</span><span style="--c:var(--c-no)">修正後</span><span style="--c:var(--c-3)">請求率</span></div></div></header><section class="part" id="start"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">1</div><h2>出発点：何が問題か<span class="en">What is wrong</span></h2><p>直す値と、そのままにする値をまず分けます。</p></div><div class="body"><p>まず何が問題かのリストを作ります。直すものと、<b>直してはいけないもの</b>（返金）を区別することが今回のポイントです。</p><div class="tblwrap"><table><thead><tr><th>列</th><th>問題</th><th class="r">件数</th><th>処理</th></tr></thead><tbody><tr><td class="mono">Gender</td><td>空欄</td><td class="r">45,107 (71.23%)</td><td>欠損値 → 方法1</td></tr><tr><td class="mono">Duration</td><td>0日以下（不可能）</td><td class="r">66</td><td>中央値22日で代入</td></tr><tr><td class="mono">Duration</td><td>731日（2年）超過、最大4,881日</td><td class="r">15</td><td>731に上限固定</td></tr><tr><td class="mono">Age</td><td>118歳（一つの年齢に集中 = システムの初期値と推定）</td><td class="r">984</td><td>正常な年齢の中央値36歳で代入</td></tr><tr><td class="mono">Net Sales</td><td>マイナス（返金）</td><td class="r">678</td><td><b>実際の取引なので維持</b></td></tr><tr><td class="mono">Net Sales</td><td>上位・下位0.1%の極端値（−389 ~ 810）</td><td class="r">115</td><td>−112 ~ 399.6 に固定</td></tr><tr><td class="mono">Commision</td><td>上位0.1%の極端値（最大283.5）</td><td class="r">59</td><td>186.71 に固定</td></tr></tbody></table></div><p class="note info">原則：<b>行は一つも消しません。</b>63,326行が処理後も63,326行のままです。直した値は全部で1,239件（約2%）、残りの98%は元のままです。</p></div></div></section><section class="part" id="m1"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">2</div><h2>方法1・欠損値：消す？ 埋める？ カテゴリとして残す？<span class="en">Missing values</span></h2><p>処理方法によって残る顧客と請求率が変わります。</p></div><div class="body"><p>性別が空欄の45,107人をどうしますか？ 3つの方法を押して比べてください。残る行数とグループ別の請求率が変わります。</p>
+<div class="btns" role="group" aria-label="欠損の処理方法"><button class="btn" data-gm="delete" aria-pressed="false">方法A · 行を削除</button><button class="btn" data-gm="mode_fill" aria-pressed="false">方法B · 最頻値（M）で埋める</button><button class="btn" data-gm="unknown" aria-pressed="true">方法C · 「Unknown」カテゴリとして残す</button></div>
+<div class="cols"><div class="card"><h3>残るデータ</h3><div class="bars">
+<div class="bar" id="g-rows" style="--c:var(--c-no)"><span>残る行</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div>
+<div class="bar" id="g-claims" style="--c:var(--c-claim)"><span>残る請求</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div></div>
+<p class="cap" id="g-cnt"></p></div>
+<div class="card"><h3>グループ別の請求率</h3><div class="bars" id="g-rates"></div><p class="cap">縦線 = 全体の請求率1.46%</p></div></div>
+<p class="cap" id="g-cap" aria-live="polite"></p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="surprised" aria-hidden="true"><img src="assets/av_bomi_surprised.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>性別を書かなかった顧客の請求率は0.64%とかなり低いですね！ 空欄だという事実そのものが手がかりでした。</p></div></div><div class="say robo"><div class="av" data-face="confused" aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p>ピピッ。削除ボタンは静かに下ろします。</p></div></div></div>
+<p class="note">実務の注意：性別・年齢のような保護される属性は、保険の審査に使ってよいか規定をまず確認する必要があります。このシリーズの最終判定ルール（5・6編）では性別は使いません。</p></div></div></section><section class="part" id="m2"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">3</div><h2>方法2・外れ値の発見：IQR と業務基準<span class="en">Detecting outliers</span></h2><p>珍しい値と、あり得ない値は違います。</p></div><div class="body"><p>教科書の最初の方法は<b>IQRルール</b>です。真ん中50%の幅（IQR）を測り、その幅の1.5倍より遠く離れた値を外れ値とみなします。重みを変えてみてください。</p>
+<div class="dial" style="max-width:420px"><label for="iqr-w">IQR の重み <output id="iqr-wv">1.5</output></label><input type="range" id="iqr-w" min="0" max="3" step="1" value="1" aria-describedby="iqr-cap"></div>
+<div class="tblwrap"><table><thead><tr><th>列</th><th class="r">IQR の外れ値</th><th class="r">割合</th><th class="r">業務基準の外れ値</th><th>業務基準</th></tr></thead><tbody id="iqr-body"></tbody></table></div>
+<p class="cap" id="iqr-cap" aria-live="polite"></p>
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>IQRは「珍しい値」を見つけ、業務基準は「あり得ない値」を見つけます。2年の旅行保険は珍しいけれどあり得ますが、118歳の顧客984人はあり得ません。</p></div></div><div class="say fly"><div class="av" data-face="cry" aria-hidden="true"><img src="assets/av_fly_cry.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>ショウジョウバエ研究員</b><p>118歳ですか？ うちの町では2か月住んだだけで最高齢ですけど。</p></div></div></div></div></div></section><section class="part" id="m3"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">4</div><h2>方法3・外れ値の修正：代入とウィンザライジング<span class="en">Fixing outliers</span></h2><p>あり得ない値は中央値へ、極端な値は境界値へ。</p></div><div class="body"><div class="btns" role="group" aria-label="前後の比較"><button class="btn" data-ba="before" aria-pressed="true">修正前</button><button class="btn" data-ba="after" aria-pressed="false">修正後</button></div>
+<div class="cols"><div class="card"><h3>年齢の分布（2歳刻み）</h3><div class="canvas-box"><canvas id="age-cv" aria-label="年齢分布の棒グラフ、修正前後"></canvas><div class="tip" id="age-tip" hidden></div></div><p class="cap" id="age-cap"></p></div>
+<div class="card"><h3>保険期間の区間別顧客数</h3><div class="canvas-box"><canvas id="dur-cv" aria-label="保険期間の区間別顧客数の棒グラフ、修正前後"></canvas><div class="tip" id="dur-tip" hidden></div></div><p class="cap" id="dur-cap"></p></div></div>
+<div class="tblwrap"><table><thead><tr><th>列</th><th class="r">最小（前→後）</th><th class="r">最大（前→後）</th><th class="r">平均（前→後）</th><th class="r">標準偏差（前→後）</th></tr></thead><tbody>
+<tr><td class="mono">Duration</td><td class="r">−2 → 1</td><td class="r">4,881 → 731</td><td class="r">49.32 → 48.45</td><td class="r"><b>101.79 → 74.47</b></td></tr>
+<tr><td class="mono">Net Sales</td><td class="r">−389 → −112</td><td class="r">810 → 399.6</td><td class="r">40.70 → 40.70</td><td class="r">48.85 → 47.79</td></tr>
+<tr><td class="mono">Commision</td><td class="r">0 → 0</td><td class="r">283.5 → 186.71</td><td class="r">9.81 → 9.78</td><td class="r">19.80 → 19.51</td></tr>
+<tr><td class="mono">Age</td><td class="r">0 → 0</td><td class="r">118 → 88</td><td class="r">39.97 → 38.70</td><td class="r"><b>14.02 → 10.02</b></td></tr></tbody></table></div>
+<p>平均はほぼ変わらないのに、DurationとAgeの<b>標準偏差は大きく下がりました</b>。分布の形を保ったまま、あり得ない値の影響だけを取り除いたということです。3編のKNN・SVMのように距離を測るモデルは極端な値一つに引っ張られやすいので、この差が重要です。</p>
+<p class="note">厳密には、代入値（中央値・境界値）は<b>学習データだけで</b>計算すべきです。このシリーズは元のノートブックと同じく全データで計算しました。学習データだけで計算しても22日・36歳・−112・399.6は同じで、手数料の上限だけが186.71 → 184.96に変わります。</p></div></div></section><section class="part" id="m4"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">5</div><h2>方法4・不均衡：水増しではなく重み付け<span class="en">Imbalance without fake rows</span></h2><p>元の行だけを使い、罰則を変えます。</p></div><div class="body"><p>請求は1.46%しかないので、モデルは「全員請求なし」に偏りやすくなります。よくある対策は請求の行を<b>偽物として作って増やす</b>水増し（SMOTEなど）ですが、このシリーズは使いません。</p>
+<div class="cols"><div class="card"><h3>なぜ水増ししないのか</h3><ul><li>作った行は<b>実在しない顧客</b>です。その行から出たルールが5・6編の判定基準書にそのまま残ってしまいます。</li><li>監査や説明の場で「この基準はどの顧客を根拠にしたのですか？」に答えられなくなります。</li><li>テストデータの数字が良く見えても、現場のデータとずれやすいのです。</li></ul></div>
+<div class="card"><h3>代わりに：クラスの重み</h3><p>行はそのままにして、間違えたときの<b>罰則</b>だけを変えます。<span class="mono">class_weight='balanced'</span>は罰則を「全体数 ÷ (2 × そのクラスの数)」で決めます。</p>
+<div class="bars"><div class="bar" style="--c:var(--c-no)"><span>請求なし1人</span><div class="track"><div class="fill" style="width:1.5%"></div></div><span class="v">0.507</span></div>
+<div class="bar" style="--c:var(--c-claim)"><span>請求あり1人</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">34.137</span></div></div>
+<p class="cap">学習データ50,660人（請求742人）が基準です。請求のある顧客一人を間違えることは、請求のない顧客約67人を間違えたのと同じ罰則になります。</p></div></div>
+<p>重みのオプションがないKNNは、判定基準（閾値）を下げることで対応します（3編）。4編では同じ考えをさらに進め、閾値そのものをダイヤルで回します。</p></div></div></section><section class="part" id="checklist"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">6</div><h2>チェックリスト<span class="en">Checklist</span></h2><p>ほかのデータでも、この順番で点検してください。</p></div><div class="body"><ul><li>☐ 欠損率を表で確認した（Gender 71.23%）</li><li>☐ 欠損グループの請求率を別に見た（Unknown 0.64%）</li><li>☐ 「珍しい値」と「あり得ない値」を区別した</li><li>☐ 返金（純売上マイナス）のような実際の取引はそのままにした</li><li>☐ 行を消さなかった（63,326 → 63,326）</li><li>☐ 直した後で前後の統計（標準偏差）を比較した</li><li>☐ 代入値をどのデータで計算したかを明記した</li><li>☐ 水増しせず、class_weight で不均衡に対応した</li></ul></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">7</div><h2>確認問題<span class="en">Check</span></h2><p>答えを選ぶと解説が出ます。</p></div><div class="body"><div class="q" id="q2-1" data-ok="1" data-ex="삭제하면 18,219행만 남고(28.8%), 청구는 639건이 남아 청구율이 3.51%가 됩니다. 결측 자체가 정보였기 때문에 Unknown 범주로 두는 편이 낫습니다."><p class="qt">Q1. Genderが空欄の行をすべて消すとどうなるでしょうか？</p><div class="opts"><button data-i="0" data-why="지워지는 45,107명은 청구율 0.64%로 낮은 고객들입니다. 남은 데이터의 청구율이 3.51%로 부풀려집니다.">データがきれいになるだけで、結果には影響しない</button><button data-i="1">行が71%消え、請求率の低い顧客が抜けるため、残ったデータの請求率が1.46% → 3.51%に歪む</button><button data-i="2" data-why="청구 927건 중 288건이 함께 사라집니다.">請求のある顧客は一人も消えない</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-2" data-ok="2" data-ex="같은 나이에 984명이 몰린 것은 입력 오류나 시스템 기본값으로 보는 것이 자연스럽습니다. 정상 나이(100세 이하)의 중앙값 36세로 바꿨습니다."><p class="qt">Q2. 次のうち、業務基準で「直すべき」値はどれでしょうか？</p><div class="opts"><button data-i="0" data-why="드물지만 가능한 값입니다(2년 이하). IQR로는 이상치지만 업무 기준으로는 정상입니다.">保険期間500日</button><button data-i="1" data-why="환불은 실제 거래입니다. 지우거나 바꾸면 사실을 왜곡합니다.">純売上 −29（返金）</button><button data-i="2">年齢118歳（984人）</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-3" data-ok="1" data-ex="학습 데이터 기준 벌점은 미청구 0.507, 청구 34.137입니다. 원본 행만 쓰므로 판정 기준이 실제 고객에서만 나옵니다."><p class="qt">Q3. class_weight='balanced' がすることは？</p><div class="opts"><button data-i="0" data-why="그것은 증강(오버샘플링)입니다. 가중치는 행을 건드리지 않습니다.">請求の行を複製したり合成したりして数を増やす</button><button data-i="1">行はそのままにして、請求のある顧客を間違えたときの罰則を大きく（約34倍）する</button><button data-i="2" data-why="그것은 언더샘플링입니다.">請求なしの行を消して数を揃える</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">8</div><h2>実務へ<span class="en">From page to Colab</span></h2><p>このページの数字を作ったコード。</p></div><div class="body"><p>e2.py は一番上の <b>IQR_WEIGHT</b> の行だけを変えて、もう一度実行してみてください。f2.py は欠損・外れ値のレポート全体を出力します。</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e2" data-info="초보용 · 다이얼: IQR_WEIGHT">e2.py</button><button role="tab" data-src="src-f2" data-info="정식 코드 · common.py 필요">f2.py</button><button role="tab" data-src="src-common" data-info="공통 코드 · clean() 이 이 편의 규칙">common.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">コピー</button><button class="btn small" data-act="py">.py をダウンロード</button><button class="btn small" data-act="nb">.ipynb をダウンロード</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e2" data-file="e2.py" data-formal="0">
+# AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル · 2編 初心者用コード（e2.py）
+# 執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+# ルール：def · for · lambda · インデントなし。一番上の [ダイヤル] の数行だけ変えて再実行してください。
+
+# [ダイヤル] IQR の重み（1.5 = 標準、3.0 = 本当に遠い値だけ）
+IQR_WEIGHT = 1.5
+DATA_URL = 'https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv'
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+# ① データ読み込み + 第2回の整理ルール（行の削除なし、データ拡張なし）
+df = pd.read_csv(DATA_URL)
+df = df.rename(columns={'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel', 'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales', 'Commision (in value)': 'Commision_in_value'})
+df['Gender'] = df['Gender'].fillna('Unknown')
+df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, df.loc[df['Duration'] > 0, 'Duration'].median()).clip(upper=731)
+df['Age'] = df['Age'].mask(df['Age'] > 100, df.loc[df['Age'] <= 100, 'Age'].median())
+df['Net_Sales'] = df['Net_Sales'].clip(df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999))
+df['Commision_in_value'] = df['Commision_in_value'].clip(upper=df['Commision_in_value'].quantile(0.999))
+top10 = df['Destination'].value_counts().index[:10]
+df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+
+# ② エンコーディング + 事前に決めた分け方（層化 80:20、random_state=42）
+y = (df['Claim'] == 'Yes').astype(int)
+X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+
+# ③ 元のデータを読み直して「直す前」の状態を見る
+raw = pd.read_csv(DATA_URL)
+print('Gender missing :', raw['Gender'].isnull().sum(), '| ratio :', round(raw['Gender'].isnull().mean() * 100, 2), '%')
+
+# ④ 欠損グループの請求率（%）-> 欠損そのものが情報かを確認
+print((pd.crosstab(raw['Gender'].fillna('Unknown'), raw['Claim'], normalize='index')['Yes'] * 100).round(2))
+
+# ⑤ IQR基準の Age の外れ値の数
+q1 = raw['Age'].quantile(0.25)
+q3 = raw['Age'].quantile(0.75)
+print('Age IQR outliers :', ((raw['Age'] < q1 - IQR_WEIGHT * (q3 - q1)) | (raw['Age'] > q3 + IQR_WEIGHT * (q3 - q1))).sum())
+
+# ⑥ 業務基準の外れ値の数
+print('Duration <= 0 :', (raw['Duration'] <= 0).sum(), '| Duration > 731 :', (raw['Duration'] > 731).sum(), '| Age == 118 :', (raw['Age'] == 118).sum())
+
+# ⑦ 直した後（①で処理した df）の前後比較
+print(pd.concat([raw[['Duration', 'Age']].describe().T[['min', 'max', 'std']].add_prefix('before_'), df[['Duration', 'Age']].describe().T[['min', 'max', 'std']].add_prefix('after_')], axis=1).round(2))
+</script><script type="text/plain" id="src-f2" data-file="f2.py" data-formal="1">
+"""
+AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル · 2編 正式コード（f2.py）
+執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+
+やること
+ ① 欠損値の現状と「欠損グループ」の請求率を確認する
+ ② 外れ値を IQR 基準と業務基準でそれぞれ数える
+ ③ 業務基準で直した後の前後の統計を比較する（行の削除なし）
+"""
+import os
+import numpy as np
+import pandas as pd
+import common
+
+PATH = os.environ.get('TI_DATA', common.DATA_URL)
+raw = common.load_raw(PATH)
+
+# ① 欠損値
+miss = raw.isnull().sum()
+print(miss[miss > 0].to_string(), f"ratio={raw['Gender'].isnull().mean():.4f}")
+g = raw['Gender'].fillna('Unknown')
+rate = raw.groupby(g)['Claim'].apply(lambda s: (s == 'Yes').mean() * 100).round(2)
+print('claim rate by Gender (%):', rate.to_dict())
+
+
+# ② IQR基準の外れ値の数（重み 1.5 / 3.0）
+def iqr_count(s, w):
+    q1, q3 = s.quantile(0.25), s.quantile(0.75)
+    return int(((s < q1 - w * (q3 - q1)) | (s > q3 + w * (q3 - q1))).sum())
+
+
+iqr = pd.DataFrame({w: {c: iqr_count(raw[c], w) for c in common.NUM_COLS} for w in [1.5, 3.0]})
+print('IQR outliers:\n', iqr.to_string())
+
+# ② 業務基準
+rules = {
+    'Duration <= 0': int((raw['Duration'] <= 0).sum()),
+    'Duration > 731': int((raw['Duration'] > 731).sum()),
+    'Age > 100': int((raw['Age'] > 100).sum()),
+    'Age == 118': int((raw['Age'] == 118).sum()),
+    'Net_Sales < 0 (refund, keep)': int((raw['Net_Sales'] < 0).sum()),
+    'Net_Sales outside 0.1%': int(((raw['Net_Sales'] < raw['Net_Sales'].quantile(0.001)) | (raw['Net_Sales'] > raw['Net_Sales'].quantile(0.999))).sum()),
+    'Commission top 0.1%': int((raw['Commision_in_value'] > raw['Commision_in_value'].quantile(0.999)).sum()),
+}
+print('business rules:', rules)
+
+# ③ 前後比較
+df, info = common.clean(raw)
+print({k: (round(float(v), 2) if not isinstance(v, list) else v) for k, v in info.items()})
+cmp = pd.concat([raw[common.NUM_COLS].describe().T[['min', 'max', 'mean', 'std']].add_prefix('before_'),
+                 df[common.NUM_COLS].describe().T[['min', 'max', 'mean', 'std']].add_prefix('after_')], axis=1)
+print(cmp.round(2).to_string())
+print('rows before/after:', len(raw), len(df))
+</script><script type="text/plain" id="src-common" data-file="common.py" data-formal="0">
+"""
+AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル · 共通コード (common.py)
+執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+
+やること
+ ① 旅行者保険データを読み込む（公開の学習用データ、63,326件）
+ ② 欠損値・外れ値を業務の基準で直す（第2回）
+ ③ カテゴリ変数のワンホットエンコーディング、目的変数 Claim -> 0/1
+ ④ 事前に決めた学習/テストの分け方（層化 80:20、random_state=42 -> data/split.csv と同じ）
+ ⑤ 基準線：「全員請求なし」とだけ答える
+
+原則：データ拡張（SMOTEなど合成データの生成）は使わない。元の行だけを使う。
+"""
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+DATA_URL = "https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"
+SEED = 42
+
+RENAME = {'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel',
+          'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales',
+          'Commision (in value)': 'Commision_in_value'}
+NUM_COLS = ['Duration', 'Net_Sales', 'Commision_in_value', 'Age']
+CAT_COLS = ['Agency', 'Agency_Type', 'Distribution_Channel', 'Product_Name', 'Destination', 'Gender']
+
+
+def load_raw(path=DATA_URL):
+    """① 元データを読み込む（列名の空白・括弧をアンダースコアに）。"""
+    return pd.read_csv(path).rename(columns=RENAME)
+
+
+def clean(df):
+    """② 欠損値・外れ値を業務の基準で直す。行は1つも削除しない。
+
+    - Gender 欠損（約71%）-> 'Unknown' カテゴリ
+    - Duration 0以下 -> 正常値（>0）の中央値、731日（2年）超 -> 731
+    - Age 100超（118歳の984件など）-> 正常な年齢（<=100）の中央値
+    - Net_Sales の上下0.1%、Commision の上位0.1% -> 境界値に固定（ウィンザライズ）
+    - Destination 149か国 -> 上位10か国 + OTHER
+    """
+    df = df.copy()
+    df['Gender'] = df['Gender'].fillna('Unknown').replace('None', 'Unknown')
+    dur_med = df.loc[df['Duration'] > 0, 'Duration'].median()
+    df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, dur_med).clip(upper=731)
+    age_med = df.loc[df['Age'] <= 100, 'Age'].median()
+    df['Age'] = df['Age'].mask(df['Age'] > 100, age_med)
+    lo, hi = df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999)
+    df['Net_Sales'] = df['Net_Sales'].clip(lo, hi)
+    c_hi = df['Commision_in_value'].quantile(0.999)
+    df['Commision_in_value'] = df['Commision_in_value'].clip(upper=c_hi)
+    top10 = df['Destination'].value_counts().index[:10]
+    df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+    info = {'duration_median': dur_med, 'age_median': age_med, 'net_low': lo, 'net_high': hi,
+            'comm_high': c_hi, 'top10_destinations': list(top10)}
+    return df, info
+
+
+def encode(df):
+    """③ X（ワンホット）と y（請求=1）を作る。"""
+    y = (df['Claim'] == 'Yes').astype(int)
+    X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+    return X, y
+
+
+def split_index(y):
+    """④ 事前に決めた分け方：行番号ベースの層化 80:20（data/split.csv と同じ結果）。"""
+    idx = np.arange(len(y))
+    tr, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=SEED)
+    return tr, te   # 順序もノートブックの train_test_split の結果と同じに保つ
+
+
+def load_all(path=DATA_URL):
+    """①〜④ まとめて：整理済みの df、X、y、学習/テストの行番号、処理情報。"""
+    raw = load_raw(path)
+    df, info = clean(raw)
+    X, y = encode(df)
+    tr, te = split_index(y)
+    return raw, df, X, y, tr, te, info
+
+
+def baseline(y_true):
+    """⑤ 基準線：全員を「請求なし」と答えるときの正解率と再現率。"""
+    acc = float((y_true == 0).mean())
+    return {'accuracy': acc, 'recall': 0.0}
+</script>
+<details class="run"><summary>実行結果を見る（正式コード f2.py を実際に実行した出力）</summary><pre>Gender    45107 ratio=0.7123
+claim rate by Gender (%): {&#x27;F&#x27;: 3.9, &#x27;M&#x27;: 3.13, &#x27;Unknown&#x27;: 0.64}
+IQR outliers:
+                      1.5   3.0
+Duration            5566  3278
+Net_Sales           5543  2609
+Commision_in_value  7063  3924
+Age                 7422  2113
+business rules: {&#x27;Duration &lt;= 0&#x27;: 66, &#x27;Duration &gt; 731&#x27;: 15, &#x27;Age &gt; 100&#x27;: 984, &#x27;Age == 118&#x27;: 984, &#x27;Net_Sales &lt; 0 (refund, keep)&#x27;: 678, &#x27;Net_Sales outside 0.1%&#x27;: 115, &#x27;Commission top 0.1%&#x27;: 59}
+{&#x27;duration_median&#x27;: 22.0, &#x27;age_median&#x27;: 36.0, &#x27;net_low&#x27;: -112.0, &#x27;net_high&#x27;: 399.6, &#x27;comm_high&#x27;: 186.71, &#x27;top10_destinations&#x27;: [&#x27;SINGAPORE&#x27;, &#x27;MALAYSIA&#x27;, &#x27;THAILAND&#x27;, &#x27;CHINA&#x27;, &#x27;AUSTRALIA&#x27;, &#x27;INDONESIA&#x27;, &#x27;UNITED STATES&#x27;, &#x27;PHILIPPINES&#x27;, &#x27;HONG KONG&#x27;, &#x27;INDIA&#x27;]}
+                    before_min  before_max  before_mean  before_std  after_min  after_max  after_mean  after_std
+Duration                  -2.0      4881.0        49.32      101.79        1.0     731.00       48.45      74.47
+Net_Sales               -389.0       810.0        40.70       48.85     -112.0     399.60       40.70      47.79
+Commision_in_value         0.0       283.5         9.81       19.80        0.0     186.71        9.78      19.51
+Age                        0.0       118.0        39.97       14.02        0.0      88.00       38.70      10.02
+rows before/after: 63326 63326</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>AIと一緒にもっと学ぶ<span class="en">AI tutor prompt</span></h2><p>ChatGPT・Claude・Geminiなどにそのまま貼り付けてください。[ ] の中だけ変えればよいです。</p></div><div class="body"><div class="prompt"><pre id="prompt-2"># 役割
+あなたは保険データ分析を教える親切なチューターです。私は「AI(人工知能) x ビジネス #1 インシュアテック_01_分類モデル」第2回「消さずに直す：欠損値と外れ値」を勉強しています。
+
+# 背景
+- データ：公開学習用の旅行保険データ 63,326件 (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv)
+- 列：Agency(販売店) · Agency Type(販売店の形態) · Distribution Channel(販売チャネル) · Product Name(商品) · Duration(保険期間、日) · Destination(旅行先の国) · Net Sales(純売上、負の値=返金) · Commision (in value)(手数料) · Gender(性別、71%欠損) · Age(年齢) · Claim(保険金請求 Yes/No = 当てる対象)
+- 請求(Claim=Yes)は927件(1.46%)しかない不均衡データです。
+- 学習/テストの分割は層化 80:20、random_state=42 で事前に決まっています(テスト12,666件、請求185件)。
+- 私のレベル：[例：Pythonは少し、統計は初めて]
+
+# やってほしいこと
+1. Gender の欠損(71%)を削除/最頻値/Unknown で処理したときに残る行数と請求率を比較してください。
+2. IQR基準と業務基準(Duration ≤ 0、Age 118)の外れ値の数を比較してください。
+3. 中央値による補完とウィンザライジングを学習データ基準で行うコードを見せてください。
+4. 不均衡をデータ拡張なしで class_weight によって扱う原理を説明してください。
+
+# 必ず守ること
+- 記号や略語(TP、FN、Recallなど)は、初めて出てきたときに一行で説明すること
+- 事前に決めた学習/テスト分割をそのまま使うこと(再分割しない)
+- 前処理(標準化・代替値の計算)は学習データだけで行うこと(データリーク禁止)
+- データ拡張(SMOTEなど偽の行を作る手法)は使わないこと。不均衡は class_weight や閾値で扱うこと
+- すべてのスコアはベースライン(&quot;全員請求なし&quot;：正解率98.5%、再現率0%)と一緒に述べること
+- コードは Google Colab でそのまま実行でき、random_state=42 を固定すること
+- 私が変更する行には # [変更] とコメントを付けること
+
+# 回答の形式
+1) 一段落の要約  2) 段階的な説明(たとえ話を一つ含める)  3) 実行するコード  4) 結果の読み方  5) 自分で確認するための質問2つ</pre></div><div class="btns"><button class="btn small" data-copy="prompt-2">プロンプトをコピー</button><button class="btn small" data-save="prompt-2" data-name="ai_prompt_2.txt">.txt をダウンロード</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>用語集<span class="en">Glossary</span></h2><p>たとえで先に、意味はそのあと。</p></div><div class="body"><dl class="gloss"><div><dt>欠損値</dt><dd><i>空欄。</i>値が記録されていないマス。NaN。</dd></div><div><dt>最頻値代入</dt><dd><i>一番多い答えで空欄を埋める。</i>ここではM。空欄が多いと、そのグループの性質を変えてしまう。</dd></div><div><dt>カテゴリとして残す</dt><dd><i>「わからない」も一つの答え。</i>欠損を Unknown のような別のカテゴリとして残す方法。</dd></div><div><dt>IQR</dt><dd><i>真ん中半分の幅。</i>第3四分位数 − 第1四分位数。1.5×IQR の外側を外れ値とみなすルールがよく使われる。</dd></div><div><dt>業務基準</dt><dd><i>現場ではあり得ない値。</i>0日以下の保険期間、118歳のように、ルールで定義した外れ値。</dd></div><div><dt>中央値代入</dt><dd><i>真ん中の値で置き換える。</i>平均より極端な値に振り回されにくい。</dd></div><div><dt>ウィンザライジング</dt><dd><i>両端を柵に押し付ける。</i>境界の外の値を境界値に固定する。行は残る。</dd></div><div><dt>データ水増し</dt><dd><i>偽の行を作る。</i>SMOTEなど。このシリーズでは使わない。</dd></div><div><dt>クラスの重み</dt><dd><i>間違えたときの罰則の差。</i>class_weight。少ないクラスを間違えると罰則を大きくする。</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a2">講師・チューターの方は → 教育者用の正解（2編）：正解・採点基準・講義のポイント</a>
+<div class="card"><h3>執筆 · 安相善（(株)M-Robo 代表）</h3><p class="cap">(株)M-Robo 代表。金融・保険データとAIを現場で使う方法を、ボタンを押すだけで真似できる教材にしています。</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>お疲れさまでした！</h2>
+<img class="scene" src="assets/s2.webp" alt="カバンを捨てずに直すアシスタントと、レシートを虫眼鏡で見る博士" width="1440" height="800" loading="lazy">
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><ul><li>消すと情報も消える：性別欠損グループの請求率は0.64%で違っていた</li><li>IQRは珍しい値、業務基準はあり得ない値。あり得ない値だけを直す</li><li>水増ししない。不均衡は class_weight と閾値で扱う</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>空欄も情報だという話、今日から信じますね。削除ボタンはアバボットから取り上げておきました。</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>ショウジョウバエ研究員</b><p>これでデータもきれいになったので……モデルは何個連れてきますか？ 五個？ 私も入れてください。</p></div></div></div>
+<div class="nav-eps"><a class="btn" href="1_claim_question.html">← 前の編：請求は1.5%：正解率の罠</a><a class="btn" href="index.html">トップ画面</a><a class="btn primary" href="3_five_models.html">次の編：モデル五つ、境界五つ →</a></div></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念・方法・生物対応・主張・未解決の問いを一か所にまとめました。検索でき、項目を押すと隣接関係が見られ、「本文を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルにダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使います。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "2_data_cleaning", "nodes": [{"id": "lab:concept/iqr", "type": "Term", "label": {"ko": "IQR", "en": "interquartile range"}, "page": "2_data_cleaning", "anchor": "#m2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사분위 범위 = Q3 − Q1. 가운데 50%의 폭.", "ja": "四分位範囲 = Q3 − Q1。真ん中50%の幅。"}}, {"id": "lab:concept/missing-and-outliers", "type": "Concept", "label": {"ko": "결측값과 이상치", "en": "missing values and outliers", "ja": "欠損値と外れ値"}, "page": "2_data_cleaning", "anchor": "#outro", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결측값은 빠진 값, 이상치는 전체 패턴에서 크게 벗어난 값. 원인 확인 후 처리.", "ja": "欠損値は抜けている値、外れ値は全体のパターンから大きく外れた値。原因を確認してから処理する。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "2_data_cleaning", "anchor": "#author-sec", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ja": "プロンプト"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ja": "AIに何を作るかを伝える文章。"}}, {"id": "lab:concept/data-augmentation", "type": "Concept", "label": {"ko": "데이터 증강", "en": "Data augmentation", "ja": "データ水増し"}, "page": "2_data_cleaning", "anchor": "#checklist", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.", "ja": "元のデータを少しずつ変えてサンプル数を増やすこと。増やしたサンプルは元のデータに似ている。"}}, {"id": "lab:concept/train-test-split", "type": "Method", "label": {"ko": "학습/시험 나누기", "en": "Train-test split", "ja": "学習/テストの分割"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "20%를 시험지로 봉인하고 80%로만 학습", "ja": "20%をテスト用に封印し、80%だけで学習する"}}, {"id": "lab:concept/weight", "type": "Concept", "label": {"ko": "가중치", "en": "Weight", "ja": "重み"}, "page": "2_data_cleaning", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이 입력을 얼마나 크게 들을지 정하는 값. 시냅스의 강도에 해당한다.", "ja": "この入力をどれだけ大きく聞くかを決める値。シナプスの強さに当たる。"}}, {"id": "lab:method/knn", "type": "Method", "label": {"ko": "KNN", "en": "k-nearest neighbors"}, "page": "2_data_cleaning", "anchor": "#dur-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.", "ja": "新しいデータに最も近い K 個の近傍の多数決（または平均）で予測するアルゴリズム。"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "2_data_cleaning", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "ja": "すべての値を足して個数で割った値。データの真ん中を表す。"}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)", "ja": "random_state（開始番号）"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.", "ja": "無作為シャッフルの開始番号。同じ番号なら同じ結果が再現される。再現性のための道具であり、調整対象ではない。"}}, {"id": "lab:method/svm", "type": "Method", "label": {"ko": "SVM", "en": "support vector machine"}, "page": "2_data_cleaning", "anchor": "#dur-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.", "ja": "二つのクラスの間の余白（マージン）が最大になる境界を探す分類アルゴリズム。"}}, {"id": "lab:concept/quartile", "type": "Concept", "label": {"ko": "사분위수", "en": "quartile", "ja": "四分位数"}, "page": "2_data_cleaning", "anchor": "#glossary", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터를 크기순으로 4등분하는 값. Q1(25%), Q2(중앙값), Q3(75%).", "ja": "データを大きさ順に4等分する値。Q1（25%）、Q2（中央値）、Q3（75%）。"}}, {"id": "lab:concept/accuracy-paradox", "type": "Concept", "label": {"ko": "정확도의 함정", "en": "Accuracy paradox", "ja": "正解率の罠"}, "page": "2_data_cleaning", "anchor": "#outro", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다", "ja": "陽性がまれだと全部陰性と答えても正解率は高く出るので、正解率だけではモデルを選べない"}}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ja": "プロンプティング"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-augmentation", "type": "Topic", "label": {"ko": "데이터 증강", "en": "Data augmentation", "ja": "データ水増し"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split", "ja": "訓練・検証・テストの分割"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases", "ja": "重みとバイアス"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knn", "type": "Topic", "label": {"ko": "k-최근접 이웃", "en": "k-nearest neighbors", "ja": "k近傍法"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ja": "代表値"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/svm", "type": "Topic", "label": {"ko": "서포트 벡터 머신", "en": "Support vector machine", "ja": "サポートベクターマシン"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "ja": "正解率・損失の指標"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#author-sec", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/data-augmentation", "p": "lab:broader", "o": "lab:topic/data-augmentation", "anchor": "#checklist", "confidence": "medium"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/weight", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:method/knn", "p": "lab:broader", "o": "lab:topic/knn", "anchor": "#dur-cap", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:method/svm", "p": "lab:broader", "o": "lab:topic/svm", "anchor": "#dur-cap", "confidence": "medium"}, {"s": "lab:concept/accuracy-paradox", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#outro", "confidence": "medium"}, {"s": "lab:concept/quartile", "p": "lab:partOf", "o": "lab:concept/missing-and-outliers", "anchor": "#glossary", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/iqr", "p": "lab:partOf", "o": "lab:concept/missing-and-outliers", "anchor": "#m2", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/knn", "p": "lab:prerequisiteOf", "o": "lab:method/svm", "anchor": "#dur-cap", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/random-state", "p": "lab:partOf", "o": "lab:concept/train-test-split", "anchor": "#prompt", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델","schema:about":[{"@id":"lab:concept/iqr"},{"@id":"lab:concept/missing-and-outliers"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/data-augmentation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/iqr","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"IQR","@language":"ko"},{"@value":"interquartile range","@language":"en"}],"skos:definition":[{"@value":"사분위 범위 = Q3 − Q1. 가운데 50%의 폭.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#m2","lab:partOf":[{"@id":"lab:concept/missing-and-outliers"}]},{"@id":"lab:concept/missing-and-outliers","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"결측값과 이상치","@language":"ko"},{"@value":"missing values and outliers","@language":"en"}],"skos:definition":[{"@value":"결측값은 빠진 값, 이상치는 전체 패턴에서 크게 벗어난 값. 원인 확인 후 처리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#outro"},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#author-sec","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/data-augmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"skos:definition":[{"@value":"원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#checklist","lab:broader":[{"@id":"lab:topic/data-augmentation"}],"skos:broader":[{"@id":"lab:topic/data-augmentation"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"Train-test split","@language":"en"}],"skos:definition":[{"@value":"20%를 시험지로 봉인하고 80%로만 학습","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/weight","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weight","@language":"en"}],"skos:definition":[{"@value":"이 입력을 얼마나 크게 들을지 정하는 값. 시냅스의 강도에 해당한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#practice","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:method/knn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KNN","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"skos:definition":[{"@value":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#dur-cap","lab:broader":[{"@id":"lab:topic/knn"}],"skos:broader":[{"@id":"lab:topic/knn"}],"lab:prerequisiteOf":[{"@id":"lab:method/svm"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#practice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:partOf":[{"@id":"lab:concept/train-test-split"}]},{"@id":"lab:method/svm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SVM","@language":"ko"},{"@value":"support vector machine","@language":"en"}],"skos:definition":[{"@value":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#dur-cap","lab:broader":[{"@id":"lab:topic/svm"}],"skos:broader":[{"@id":"lab:topic/svm"}]},{"@id":"lab:concept/quartile","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"사분위수","@language":"ko"},{"@value":"quartile","@language":"en"}],"skos:definition":[{"@value":"데이터를 크기순으로 4등분하는 값. Q1(25%), Q2(중앙값), Q3(75%).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#glossary","lab:partOf":[{"@id":"lab:concept/missing-and-outliers"}]},{"@id":"lab:concept/accuracy-paradox","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정확도의 함정","@language":"ko"},{"@value":"Accuracy paradox","@language":"en"}],"skos:definition":[{"@value":"양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#outro","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/data-augmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/knn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"k-최근접 이웃","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/svm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"서포트 벡터 머신","@language":"ko"},{"@value":"Support vector machine","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "2編・消さずに直す：欠損値と外れ値 | インシュアテック #1", "number": "02", "series": "AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/iqr", "lab:concept/missing-and-outliers", "lab:concept/training-development", "lab:concept/prompt", "lab:concept/data-augmentation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_01/2_data_cleaning.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善（2026）. 2編・消さずに直す：欠損値と外れ値 | インシュアテック #1. AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル、v1.1.", "title_ko": "2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델", "suggestedCitation_ko": "안상선 (2026). 2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1. AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델, v1.1.", "language": ["ja"], "translationOf": "2_data_cleaning.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>消さずに直す：欠損値と外れ値</b> · AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル</p><p>執筆 · 安相善（(株)M-Robo 代表）</p>
+<p><b>説明用のモデルであること：</b>このシリーズは公開学習用の旅行者保険データ（63,326件）をそのまま使います。仮想データを作ったり、データを水増ししたりはしません。ブラウザでの実習は教育用の実装なので、正式なコードと数字が少し違う場合があり、その場合はその場で明記します。 </p><p><b>注意：</b>教育用の例であり、保険加入・保険料・補償についての助言ではありません。実際の保険審査や保険料の算定は監督規則と数理の基準に従います。特定の集団に不利になる特性（例：性別・年齢）の使用は禁止または制限される場合があります。</p>
+<p><b>データ：</b>公開の学習用 Travel Insurance データ（<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">原本 CSV</a>）· 学習/テストの分け方 <a href="data/split.csv">data/split.csv</a></p>
+<p><b>参考：</b>scikit-learn User Guide（Nearest Neighbors、SVM、Linear Models、Decision Trees、Model evaluation）· プレイブック「インタラクティブ教育HTMLシリーズ制作プレイブック v3」</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a> — 出典表記の例：「AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル、執筆 · 安相善（(株)M-Robo 代表）、CC BY-NC 4.0」</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-01/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>正解です。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>もう一度考えてみてください。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='直接選択してコピーしてください'})}catch(e){btn.textContent='直接選択してコピーしてください'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 共通コードをダウンロード（Colab）','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">判定：請求なし</div><div class="h">判定：請求リスク</div>\n <div class="h rh">実際：未請求</div><div class="c ok"><b>${nf(m.tn)}</b><span>正常通過</span></div><div class="c"><b>${nf(m.fp)}</b><span>追加審査（誤検知）</span></div>\n <div class="h rh">実際：請求</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ 見逃した請求</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>見つけた請求</span></div>`}
+
+const D={"g":{"mode":"M","delete":{"rows":18219,"claims":639},"mode_fill":{"F":{"rows":8872,"rate":3.9},"M":{"rows":54454,"rate":1.07}},"unknown":{"F":{"rows":8872,"rate":3.9},"M":{"rows":9347,"rate":3.13},"Unknown":{"rows":45107,"rate":0.64}},"total_rows":63326,"total_claims":927},"iqr":{"1.0":{"Duration":7390,"Net_Sales":8657,"Commision_in_value":8949,"Age":12596},"1.5":{"Duration":5566,"Net_Sales":5543,"Commision_in_value":7063,"Age":7422},"2.0":{"Duration":4557,"Net_Sales":4440,"Commision_in_value":5788,"Age":4352},"3.0":{"Duration":3278,"Net_Sales":2609,"Commision_in_value":3924,"Age":2113}},"age":{"bins":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120],"before":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,25133,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,984,0],"after":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,26117,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"dur":{"labels":["≤0","1–7","8–14","15–30","31–60","61–120","121–365","366–731",">731"],"before":[66,12109,11293,14088,12071,8176,4194,1314,15],"after":[0,12109,11293,14154,12071,8176,4194,1329,0]}};
+// ---------- 방법 1: 결측값 ----------
+const GCAP={delete:'性別を書いた18,219人（28.8%）だけが残ります。請求率の低い Unknown グループが丸ごと抜けるため、残ったデータの請求率が<b>3.51%</b>に膨らみます。',
+ mode_fill:'空欄45,107件をすべて M で埋めると、M グループの請求率は3.13% → <b>1.07%</b>に変わります。男性顧客の性質を変えてしまったのです。',
+ unknown:'三つのグループがそのまま見えます。F 3.90%、M 3.13%、<b>Unknown 0.64%</b>。空欄だという事実そのものが手がかりです。'};
+function showG(k){document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===k));
+ const g=D.g,T=g.total_rows,C=g.total_claims;let rows=T,claims=C,grp;
+ if(k==='delete'){rows=g.delete.rows;claims=g.delete.claims;grp={F:g.unknown.F,M:g.unknown.M}}
+ else if(k==='mode_fill'){grp=g.mode_fill}else grp=g.unknown;
+ setBar(document.getElementById('g-rows'),rows/T,null);setBar(document.getElementById('g-claims'),claims/C,null);
+ document.getElementById('g-cnt').textContent=nf(rows)+'行 · 請求 '+nf(claims)+'件（請求率 '+(claims/rows*100).toFixed(2)+'%)';
+ const mx=5;document.getElementById('g-rates').innerHTML=Object.entries(grp).map(([n,v])=>`<div class="bar" style="--c:var(--c-3)"><span>${n} (${nf(v.rows)})</span><div class="track"><div class="fill" style="width:${v.rate/mx*100}%"></div><div class="base" style="left:calc(${1.46/mx*100}% - 1px)"></div></div><span class="v">${v.rate.toFixed(2)}%</span></div>`).join('');
+ document.getElementById('g-cap').innerHTML=GCAP[k]}
+document.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>showG(b.dataset.gm)));showG('unknown');
+// ---------- 방법 2: IQR ----------
+const WS=['1.0','1.5','2.0','3.0'],BIZ={Duration:[81,'0日以下 66 + 731日超過 15'],Net_Sales:[115,'上位・下位0.1%（マイナスの返金678件は維持）'],Commision_in_value:[59,'上位0.1%'],Age:[984,'100歳超（すべて118歳）']};
+function showIQR(){const w=WS[document.getElementById('iqr-w').value];document.getElementById('iqr-wv').textContent=w;const c=D.iqr[w];let tot=0;
+ document.getElementById('iqr-body').innerHTML=Object.keys(BIZ).map(k=>{tot+=c[k];return `<tr><td class="mono">${k}</td><td class="r">${nf(c[k])}</td><td class="r">${(c[k]/63326*100).toFixed(1)}%</td><td class="r">${nf(BIZ[k][0])}</td><td>${BIZ[k][1]}</td></tr>`}).join('');
+ document.getElementById('iqr-cap').innerHTML='重み '+w+'のとき IQR の外れ値は四つの列を合わせて <b>'+nf(tot)+'件</b>です。業務基準は1,239件。重みを大きくしても、IQRは現実にあり得る値を何千件も拾ってしまいます。'}
+document.getElementById('iqr-w').addEventListener('input',showIQR);showIQR();
+// ---------- 방법 3: 전후 히스토그램 ----------
+let BA='before';
+function histo(id,labels,before,after,tipId,xlab){const cv=document.getElementById(id);const {c,w,h}=prep(cv,240);const vals=BA==='before'?before:after;
+ const L=46,R=8,T=10,B=34,mx=Math.max(...before,...after);const n=vals.length,bw=(w-L-R)/n;
+ c.fillStyle=cssv('--surface');c.fillRect(0,0,w,h);c.strokeStyle=cssv('--grid');c.fillStyle=cssv('--muted');c.font=(w<420?'10px ':'11px ')+cssv('--f-body');c.textAlign='right';
+ const step=mx>20000?10000:mx>8000?4000:2000;for(let v=0;v<=mx;v+=step){const y=T+(1-v/mx)*(h-T-B);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.fillText(nf(v),L-4,y+4)}
+ const col=cssv(BA==='before'?'--c-claim':'--c-no');window['_bars_'+id]=[];
+ vals.forEach((v,i)=>{const x=L+i*bw,bh=v/mx*(h-T-B);c.fillStyle=col;const ww=Math.max(1,bw-2);c.beginPath();c.roundRect?c.roundRect(x+1,h-B-bh,ww,bh,[Math.min(4,ww/2),Math.min(4,ww/2),0,0]):c.rect(x+1,h-B-bh,ww,bh);c.fill();window['_bars_'+id].push([x,x+bw,labels[i],v])});
+ c.fillStyle=cssv('--muted');c.textAlign='center';const every=Math.ceil(n/10);labels.forEach((l,i)=>{if(i%every===0||n<12)c.fillText(l,L+i*bw+bw/2,h-B+14)});c.fillText(xlab,(L+w-R)/2,h-4);
+ const cv2=cv,tip=document.getElementById(tipId);cv2.onmousemove=ev=>{const r=cv2.getBoundingClientRect(),mx2=ev.clientX-r.left;const b=window['_bars_'+id].find(b=>mx2>=b[0]&&mx2<b[1]);if(!b){tip.hidden=true;return}tip.hidden=false;tip.style.left=mx2+'px';tip.style.top=(ev.clientY-r.top)+'px';tip.textContent=b[2]+' : '+nf(b[3])+'人'};cv2.onmouseleave=()=>tip.hidden=true}
+function drawBA(){const ab=D.age.bins.slice(0,-1).map(v=>String(v));histo('age-cv',ab,D.age.before,D.age.after,'age-tip','年齢（歳）');histo('dur-cv',D.dur.labels,D.dur.before,D.dur.after,'dur-tip','保険期間（日）');
+ document.getElementById('age-cap').innerHTML=BA==='before'?'118歳の棒に<b>984人</b>が集中しています。36歳付近の大きな山は元のデータの特徴です。':'118歳の棒が消え、984人は中央値36歳へ移されました。';
+ document.getElementById('dur-cap').innerHTML=BA==='before'?'「≤0」の区間に66人、「>731」の区間に15人がいます。棒が低くてよく見えないので、マウスを重ねてみてください。':'「≤0」の66人は15–30日の区間（中央値22日）へ、「>731」の15人は731日（366–731の区間）へ移されました。'}
+document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>{BA=b.dataset.ba;document.querySelectorAll('[data-ba]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBA()}));
+drawBA();onTheme(drawBA);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

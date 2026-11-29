@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "2_data_cleaning.html", "en": "2_data_cleaning.en.html", "zh": "2_data_cleaning.zh.html", "ja": "2_data_cleaning.ja.html", "uz": "2_data_cleaning.uz.html", "ru": "2_data_cleaning.ru.html", "vi": "2_data_cleaning.vi.html"}, "cur": "zh", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it1_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='本语言版本仍在准备中（'+l+'）。以下为韩语版。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='未找到语言版本文件：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第 2 篇 · 不删除，而是修正：缺失值与异常值 | 保险科技 #1</title>
+<meta name="description" content="AI（人工智能）x 商业 #1 保险科技_01_分类模型 第 2 篇。性别 71% 缺失，984 名客户年龄为 118 岁。删除、替换、保留为类别——用数字判断哪种才对。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第 2 篇 · 不删除，而是修正：缺失值与异常值 | 保险科技 #1">
+<meta name="dc.title" content="第 2 篇 · 不删除，而是修正：缺失值与异常值 | 保险科技 #1">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI（人工智能）x 商业 #1 保险科技_01_分类模型">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="2_data_cleaning.html"><link rel="alternate" hreflang="en" href="2_data_cleaning.en.html"><link rel="alternate" hreflang="zh-CN" href="2_data_cleaning.zh.html"><link rel="alternate" hreflang="ja" href="2_data_cleaning.ja.html"><link rel="alternate" hreflang="uz" href="2_data_cleaning.uz.html"><link rel="alternate" hreflang="ru" href="2_data_cleaning.ru.html"><link rel="alternate" hreflang="vi" href="2_data_cleaning.vi.html"><link rel="alternate" hreflang="x-default" href="2_data_cleaning.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">保险科技 #1<b>· 2</b></a><div class="links"><a href="#start">出发点</a><a href="#m1">缺失值</a><a href="#m2">查找异常值</a><a href="#m3">修正异常值</a><a href="#m4">不平衡</a><a href="#checklist">检查清单</a><a href="#check">检验题</a><a href="#practice">代码</a><a href="#prompt">提示词</a><a href="#glossary">术语</a><a href="answers.html#a2">教师用答案</a></div><select id="lang-sel" aria-label="选择语言" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="系列篇目"><a href="1_claim_question.html" class="">1 准确率的陷阱</a><a href="2_data_cleaning.html" class="on" aria-current="page">2 缺失值·异常值</a><a href="3_five_models.html" class="">3 五个模型</a><a href="4_threshold_lab.html" class="">4 阈值实验室</a><a href="5_surrogate_tree.html" class="">5 代理模型</a><a href="6_judge_app.html" class="">6 判定应用</a></div><p class="kicker">第 2 集 · 方法型 · Missing values &amp; outliers</p>
+<h1>不删，而是修正：缺失值与异常值</h1><p class="lead">原始数据中既有空白单元格（性别 71%），也有不可能的值（保险期限 −2 天、年龄 118 岁）。最简单的处理是删除，但删除也会丢失信息。本篇用数字比较<b>不删除、而是修正</b>的四种方法，并从中选择。</p><div class="chat"><div class="say bomi"><div class="av" data-face="curious" aria-hidden="true"><img src="assets/av_bomi_curious.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助教</b><p>空白的格子直接删掉不就干净了吗？</p></div></div><div class="say robo"><div class="av" data-face="thinking" aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>算盘宝</b><p>嘟嘟。找到了“删除”按钮。要按吗？要按吗？</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>（举起手掌）……如果按性别栏删除，63,326人中会有45,107人消失。我们先看看消失的是哪些客户。</p></div></div></div><p class="byline">文 · 安尚善（M-Robo 公司 CEO） · AI（人工智能）x 商业 #1 保险科技_01_分类模型</p><div class="guide"><span style="--c:var(--c-claim)">修正前</span><span style="--c:var(--c-no)">修正后</span><span style="--c:var(--c-3)">索赔率</span></div></div></header><section class="part" id="start"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">1</div><h2>出发点：问题在哪里<span class="en">What is wrong</span></h2><p>先区分需要修正的值和应当保留的值。</p></div><div class="body"><p>先列出问题清单。需要修正的，以及<b>不能修正的</b>（退款）——区分二者是本篇的核心。</p><div class="tblwrap"><table><thead><tr><th>列</th><th>问题</th><th class="r">数量</th><th>处理</th></tr></thead><tbody><tr><td class="mono">Gender</td><td>空白</td><td class="r">45,107 (71.23%)</td><td>缺失值 → 方法 1</td></tr><tr><td class="mono">Duration</td><td>0 天及以下（不可能）</td><td class="r">66</td><td>用中位数 22 天替换</td></tr><tr><td class="mono">Duration</td><td>超过731天（2年），最长4,881天</td><td class="r">15</td><td>上限固定为 731</td></tr><tr><td class="mono">Age</td><td>118 岁（大量集中，疑似系统默认值）</td><td class="r">984</td><td>用正常年龄中位数 36 岁替换</td></tr><tr><td class="mono">Net Sales</td><td>负数（退款）</td><td class="r">678</td><td><b>是真实交易，保留</b></td></tr><tr><td class="mono">Net Sales</td><td>前后 0.1% 极端值（−389 ~ 810）</td><td class="r">115</td><td>固定在 −112 ~ 399.6</td></tr><tr><td class="mono">Commision</td><td>前 0.1% 极端值（最大 283.5）</td><td class="r">59</td><td>固定在 186.71</td></tr></tbody></table></div><p class="note info">原则：<b>一行都不删除。</b>处理后仍是63,326行。修改过的值共1,239条（约2%），其余98%保持原样。</p></div></div></section><section class="part" id="m1"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">2</div><h2>方法 1 · 缺失值：删除、填充，还是保留为类别<span class="en">Missing values</span></h2><p>不同处理方法会留下不同的客户，索赔率也随之不同。</p></div><div class="body"><p>性别为空的45,107人该怎么办？点击三种方法试试看。保留的行数和各组理赔率会不同。</p>
+<div class="btns" role="group" aria-label="缺失值处理方法"><button class="btn" data-gm="delete" aria-pressed="false">方法 A · 删除行</button><button class="btn" data-gm="mode_fill" aria-pressed="false">方法 B · 用众数（M）填充</button><button class="btn" data-gm="unknown" aria-pressed="true">方法 C · 保留为“Unknown”类别</button></div>
+<div class="cols"><div class="card"><h3>剩余数据</h3><div class="bars">
+<div class="bar" id="g-rows" style="--c:var(--c-no)"><span>剩余行</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div>
+<div class="bar" id="g-claims" style="--c:var(--c-claim)"><span>剩余索赔</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div></div>
+<p class="cap" id="g-cnt"></p></div>
+<div class="card"><h3>各组索赔率</h3><div class="bars" id="g-rates"></div><p class="cap">竖线 = 总体索赔率 1.46%</p></div></div>
+<p class="cap" id="g-cap" aria-live="polite"></p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="surprised" aria-hidden="true"><img src="assets/av_bomi_surprised.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助教</b><p>未填写性别的客户索赔率只有 0.64%，低得多！“没有填”这件事本身就是线索。</p></div></div><div class="say robo"><div class="av" data-face="confused" aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>算盘宝</b><p>嘟。删除按钮，我安静地放下。</p></div></div></div>
+<p class="note">实务提醒：性别、年龄等受保护特征能否用于保险审核，需先确认法规。本系列的最终判定规则（第 5、6 篇）不使用性别。</p></div></div></section><section class="part" id="m2"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">3</div><h2>方法 2 · 查找异常值：IQR 与业务标准<span class="en">Detecting outliers</span></h2><p>罕见的值和不可能的值是不同的。</p></div><div class="body"><p>教科书中的第一种方法是 <b>IQR 规则</b>。计算中间 50% 的宽度（IQR），把离这个宽度 1.5 倍以上远的值视为异常值。试着改变权重看看。</p>
+<div class="dial" style="max-width:420px"><label for="iqr-w">IQR 权重 <output id="iqr-wv">1.5</output></label><input type="range" id="iqr-w" min="0" max="3" step="1" value="1" aria-describedby="iqr-cap"></div>
+<div class="tblwrap"><table><thead><tr><th>列</th><th class="r">IQR 异常值</th><th class="r">比例</th><th class="r">业务标准异常值</th><th>业务标准</th></tr></thead><tbody id="iqr-body"></tbody></table></div>
+<p class="cap" id="iqr-cap" aria-live="polite"></p>
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>IQR 找的是“罕见的值”，业务标准找的是“不可能的值”。2 年期的旅行保险罕见但可能存在，118 岁的 984 名客户则不可能存在。</p></div></div><div class="say fly"><div class="av" data-face="cry" aria-hidden="true"><img src="assets/av_fly_cry.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>果蝇研究员</b><p>118 岁？我们小区两个月就是最老的了。</p></div></div></div></div></div></section><section class="part" id="m3"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">4</div><h2>方法 3 · 修正异常值：替换与 Winsorizing<span class="en">Fixing outliers</span></h2><p>不可能的值用中位数替换，极端值用边界值替换。</p></div><div class="body"><div class="btns" role="group" aria-label="前后对比"><button class="btn" data-ba="before" aria-pressed="true">修正前</button><button class="btn" data-ba="after" aria-pressed="false">修正后</button></div>
+<div class="cols"><div class="card"><h3>年龄分布（每 2 岁一档）</h3><div class="canvas-box"><canvas id="age-cv" aria-label="年龄分布柱状图，修正前后"></canvas><div class="tip" id="age-tip" hidden></div></div><p class="cap" id="age-cap"></p></div>
+<div class="card"><h3>保险期限分段客户数</h3><div class="canvas-box"><canvas id="dur-cv" aria-label="保险期限分段客户数柱状图，修正前后"></canvas><div class="tip" id="dur-tip" hidden></div></div><p class="cap" id="dur-cap"></p></div></div>
+<div class="tblwrap"><table><thead><tr><th>列</th><th class="r">列</th><th class="r">最小值（前→后）</th><th class="r">最大值（前→后）</th><th class="r">标准差（前→后）</th></tr></thead><tbody>
+<tr><td class="mono">Duration</td><td class="r">−2 → 1</td><td class="r">4,881 → 731</td><td class="r">49.32 → 48.45</td><td class="r"><b>101.79 → 74.47</b></td></tr>
+<tr><td class="mono">Net Sales</td><td class="r">−389 → −112</td><td class="r">810 → 399.6</td><td class="r">40.70 → 40.70</td><td class="r">48.85 → 47.79</td></tr>
+<tr><td class="mono">Commision</td><td class="r">0 → 0</td><td class="r">283.5 → 186.71</td><td class="r">9.81 → 9.78</td><td class="r">19.80 → 19.51</td></tr>
+<tr><td class="mono">Age</td><td class="r">0 → 0</td><td class="r">118 → 88</td><td class="r">39.97 → 38.70</td><td class="r"><b>14.02 → 10.02</b></td></tr></tbody></table></div>
+<p>平均值几乎没变，但 Duration 和 Age 的<b>标准差明显下降</b>。这说明分布形状保留了，只去掉了不可能值的影响。第 3 篇中依赖距离的 KNN、SVM 容易被单个极端值拉偏，所以这个差异很重要。</p>
+<p class="note">严格来说，替换值（中位数、边界值）应<b>仅用训练数据</b>计算。本系列与原笔记本保持一致，使用全部数据计算。若只用训练数据计算，22 天、36 岁、−112、399.6 不变，只有手续费上限会从 186.71 变为 184.96。</p></div></div></section><section class="part" id="m4"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">5</div><h2>方法 4 · 不平衡：不增强，用权重<span class="en">Imbalance without fake rows</span></h2><p>只用原始行，改变惩罚力度。</p></div><div class="body"><p>理赔只有 1.46%，模型很容易偏向“全部判为未理赔”。常见的处方是<b>伪造并增加</b>理赔行的数据增强（SMOTE 等），但本系列不使用。</p>
+<div class="cols"><div class="card"><h3>为什么不增强</h3><ul><li>生成的行是<b>实际上并不存在的客户</b>。从这些行得出的规则仍会留在第 5、6 篇的判定标准中。</li><li>审计或解释时，无法回答“这个标准依据的是哪些客户？”。</li><li>测试数据的数字看起来很好，也容易与现场数据不符。</li></ul></div>
+<div class="card"><h3>替代方案：类别权重</h3><p>行保持不变，只改变<b>错判时的惩罚</b>。<span class="mono">class_weight='balanced'</span> 将惩罚设为“总数 ÷ (2 × 该类数量)”。</p>
+<div class="bars"><div class="bar" style="--c:var(--c-no)"><span>未索赔 1 人</span><div class="track"><div class="fill" style="width:1.5%"></div></div><span class="v">0.507</span></div>
+<div class="bar" style="--c:var(--c-claim)"><span>索赔 1 人</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">34.137</span></div></div>
+<p class="cap">基于学习数据50,660人（理赔742人）。判错一名理赔客户的扣分，相当于判错约67名未理赔客户。</p></div></div>
+<p>KNN 没有权重选项，因此通过降低判定阈值来应对（第 3 篇）。第 4 篇进一步推进这一思路，直接转动阈值旋钮。</p></div></div></section><section class="part" id="checklist"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">6</div><h2>检查清单<span class="en">Checklist</span></h2><p>在其他数据上也请按此顺序检查。</p></div><div class="body"><ul><li>☐ 用表格确认了缺失率（性别 71.23%）</li><li>☐ 单独查看了缺失组的索赔率（Unknown 0.64%）</li><li>☐ 区分了“罕见的值”和“不可能的值”</li><li>☐ 保留了退款（负净销售额）等真实交易</li><li>☐ 没有删除行（63,326 → 63,326）</li><li>☐ 修正后比较了前后统计量（标准差）</li><li>☐ 说明了替换值是用哪些数据计算的</li><li>☐ 未做数据增强，用 class_weight 处理不平衡</li></ul></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">7</div><h2>测验题<span class="en">Check</span></h2><p>选择答案后会显示解析。</p></div><div class="body"><div class="q" id="q2-1" data-ok="1" data-ex="삭제하면 18,219행만 남고(28.8%), 청구는 639건이 남아 청구율이 3.51%가 됩니다. 결측 자체가 정보였기 때문에 Unknown 범주로 두는 편이 낫습니다."><p class="qt">Q1. 把性别为空的行全部删除，会发生什么？</p><div class="opts"><button data-i="0" data-why="지워지는 45,107명은 청구율 0.64%로 낮은 고객들입니다. 남은 데이터의 청구율이 3.51%로 부풀려집니다.">数据变干净了，但结果不受影响</button><button data-i="1">71% 的行消失，索引率较低的客户被剔除，剩余数据的索赔率从 1.46% 变为 3.51%，产生偏差</button><button data-i="2" data-why="청구 927건 중 288건이 함께 사라집니다.">索赔客户一个都不会消失</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-2" data-ok="2" data-ex="같은 나이에 984명이 몰린 것은 입력 오류나 시스템 기본값으로 보는 것이 자연스럽습니다. 정상 나이(100세 이하)의 중앙값 36세로 바꿨습니다."><p class="qt">Q2. 以下哪一项按业务标准应当“修正”？</p><div class="opts"><button data-i="0" data-why="드물지만 가능한 값입니다(2년 이하). IQR로는 이상치지만 업무 기준으로는 정상입니다.">保险期限 500 天</button><button data-i="1" data-why="환불은 실제 거래입니다. 지우거나 바꾸면 사실을 왜곡합니다.">净销售额 −29（退款）</button><button data-i="2">年龄 118 岁（984 人）</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-3" data-ok="1" data-ex="학습 데이터 기준 벌점은 미청구 0.507, 청구 34.137입니다. 원본 행만 쓰므로 판정 기준이 실제 고객에서만 나옵니다."><p class="qt">Q3. class_weight='balanced' 的作用是什么？</p><div class="opts"><button data-i="0" data-why="그것은 증강(오버샘플링)입니다. 가중치는 행을 건드리지 않습니다.">复制或合成索赔行来增加数量</button><button data-i="1">行保持不变，错判索赔客户时的惩罚加大（约 34 倍）</button><button data-i="2" data-why="그것은 언더샘플링입니다.">删除未索赔行以使数量相等</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">8</div><h2>衔接实务<span class="en">From page to Colab</span></h2><p>生成本页数字的代码。</p></div><div class="body"><p>修改 e2.py 最上面的 <b>IQR_WEIGHT</b> 一行后重新运行。f2.py 会输出完整的缺失与异常值报告。</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e2" data-info="초보용 · 다이얼: IQR_WEIGHT">e2.py</button><button role="tab" data-src="src-f2" data-info="정식 코드 · common.py 필요">f2.py</button><button role="tab" data-src="src-common" data-info="공통 코드 · clean() 이 이 편의 규칙">common.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">复制</button><button class="btn small" data-act="py">下载 .py</button><button class="btn small" data-act="nb">下载 .ipynb</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e2" data-file="e2.py" data-formal="0">
+# AI（人工智能）x 商业 #1 保险科技_01_分类模型 · 第2集 入门版代码 (e2.py)
+# 文 · 安尚善（M-Robo 公司 CEO） · CC BY-NC 4.0
+# 规则：不使用 def · for · lambda · 缩进。只需修改最上面的 [拨盘] 几行并重新运行。
+
+# [旋钮] IQR 系数（1.5 = 普通，3.0 = 只抓非常远的值）
+IQR_WEIGHT = 1.5
+DATA_URL = 'https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv'
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+# ① 读取数据 + 第2篇的整理规则（不删除行，不做数据增强）
+df = pd.read_csv(DATA_URL)
+df = df.rename(columns={'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel', 'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales', 'Commision (in value)': 'Commision_in_value'})
+df['Gender'] = df['Gender'].fillna('Unknown')
+df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, df.loc[df['Duration'] > 0, 'Duration'].median()).clip(upper=731)
+df['Age'] = df['Age'].mask(df['Age'] > 100, df.loc[df['Age'] <= 100, 'Age'].median())
+df['Net_Sales'] = df['Net_Sales'].clip(df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999))
+df['Commision_in_value'] = df['Commision_in_value'].clip(upper=df['Commision_in_value'].quantile(0.999))
+top10 = df['Destination'].value_counts().index[:10]
+df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+
+# ② 编码 + 预先设定的划分（分层 80:20，random_state=42）
+y = (df['Claim'] == 'Yes').astype(int)
+X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+
+# ③ 重新读取原始数据，查看“修正前”的状态
+raw = pd.read_csv(DATA_URL)
+print('Gender missing :', raw['Gender'].isnull().sum(), '| ratio :', round(raw['Gender'].isnull().mean() * 100, 2), '%')
+
+# ④ 缺失组的理赔率（%）-> 确认缺失本身是否是信息
+print((pd.crosstab(raw['Gender'].fillna('Unknown'), raw['Claim'], normalize='index')['Yes'] * 100).round(2))
+
+# ⑤ 按 IQR 标准统计 Age 异常值数量
+q1 = raw['Age'].quantile(0.25)
+q3 = raw['Age'].quantile(0.75)
+print('Age IQR outliers :', ((raw['Age'] < q1 - IQR_WEIGHT * (q3 - q1)) | (raw['Age'] > q3 + IQR_WEIGHT * (q3 - q1))).sum())
+
+# ⑥ 按业务标准统计异常值数量
+print('Duration <= 0 :', (raw['Duration'] <= 0).sum(), '| Duration > 731 :', (raw['Duration'] > 731).sum(), '| Age == 118 :', (raw['Age'] == 118).sum())
+
+# ⑦ 修正后（①中处理过的 df）前后对比
+print(pd.concat([raw[['Duration', 'Age']].describe().T[['min', 'max', 'std']].add_prefix('before_'), df[['Duration', 'Age']].describe().T[['min', 'max', 'std']].add_prefix('after_')], axis=1).round(2))
+</script><script type="text/plain" id="src-f2" data-file="f2.py" data-formal="1">
+"""
+AI（人工智能）x 商业 #1 保险科技_01_分类模型 · 第2集 正式代码 (f2.py)
+撰文 · Ahn Sangsun（M-Robo 公司 CEO）· CC BY-NC 4.0
+
+功能
+ ① 查看缺失值现状和“缺失组”的理赔率
+ ② 分别按 IQR 标准和业务标准统计异常值
+ ③ 按业务标准修正后比较前后统计（不删除行）
+"""
+import os
+import numpy as np
+import pandas as pd
+import common
+
+PATH = os.environ.get('TI_DATA', common.DATA_URL)
+raw = common.load_raw(PATH)
+
+# ① 缺失值
+miss = raw.isnull().sum()
+print(miss[miss > 0].to_string(), f"ratio={raw['Gender'].isnull().mean():.4f}")
+g = raw['Gender'].fillna('Unknown')
+rate = raw.groupby(g)['Claim'].apply(lambda s: (s == 'Yes').mean() * 100).round(2)
+print('claim rate by Gender (%):', rate.to_dict())
+
+
+# ② 按 IQR 标准统计异常值数量（系数 1.5 / 3.0）
+def iqr_count(s, w):
+    q1, q3 = s.quantile(0.25), s.quantile(0.75)
+    return int(((s < q1 - w * (q3 - q1)) | (s > q3 + w * (q3 - q1))).sum())
+
+
+iqr = pd.DataFrame({w: {c: iqr_count(raw[c], w) for c in common.NUM_COLS} for w in [1.5, 3.0]})
+print('IQR outliers:\n', iqr.to_string())
+
+# ② 业务标准
+rules = {
+    'Duration <= 0': int((raw['Duration'] <= 0).sum()),
+    'Duration > 731': int((raw['Duration'] > 731).sum()),
+    'Age > 100': int((raw['Age'] > 100).sum()),
+    'Age == 118': int((raw['Age'] == 118).sum()),
+    'Net_Sales < 0 (refund, keep)': int((raw['Net_Sales'] < 0).sum()),
+    'Net_Sales outside 0.1%': int(((raw['Net_Sales'] < raw['Net_Sales'].quantile(0.001)) | (raw['Net_Sales'] > raw['Net_Sales'].quantile(0.999))).sum()),
+    'Commission top 0.1%': int((raw['Commision_in_value'] > raw['Commision_in_value'].quantile(0.999)).sum()),
+}
+print('business rules:', rules)
+
+# ③ 前后对比
+df, info = common.clean(raw)
+print({k: (round(float(v), 2) if not isinstance(v, list) else v) for k, v in info.items()})
+cmp = pd.concat([raw[common.NUM_COLS].describe().T[['min', 'max', 'mean', 'std']].add_prefix('before_'),
+                 df[common.NUM_COLS].describe().T[['min', 'max', 'mean', 'std']].add_prefix('after_')], axis=1)
+print(cmp.round(2).to_string())
+print('rows before/after:', len(raw), len(df))
+</script><script type="text/plain" id="src-common" data-file="common.py" data-formal="0">
+"""
+AI（人工智能）x 商业 #1 保险科技_01_分类模型 · 公共代码（common.py）
+撰文 · Ahn Sangsun（M-Robo 公司 CEO）· CC BY-NC 4.0
+
+功能
+ ① 读取旅行保险数据（公开学习用数据，63,326条）
+ ② 按业务标准修正缺失值与异常值（第2篇）
+ ③ 类别变量独热编码，因变量 Claim -> 0/1
+ ④ 预先设定的训练/测试划分（分层 80:20，random_state=42 -> 与 data/split.csv 一致）
+ ⑤ 基线：只回答“全部无理赔”
+
+原则：不使用数据增强（如 SMOTE 等生成合成数据）。只使用原始行。
+"""
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+DATA_URL = "https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"
+SEED = 42
+
+RENAME = {'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel',
+          'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales',
+          'Commision (in value)': 'Commision_in_value'}
+NUM_COLS = ['Duration', 'Net_Sales', 'Commision_in_value', 'Age']
+CAT_COLS = ['Agency', 'Agency_Type', 'Distribution_Channel', 'Product_Name', 'Destination', 'Gender']
+
+
+def load_raw(path=DATA_URL):
+    """① 读取原始数据（将列名中的空格和括号替换为下划线）。"""
+    return pd.read_csv(path).rename(columns=RENAME)
+
+
+def clean(df):
+    """② 按业务标准修正缺失值与异常值。不删除任何行。
+
+    - Gender 缺失（约71%）-> 'Unknown' 类别
+    - Duration ≤0 -> 正常值（>0）的中位数；超过731天（2年）-> 731
+    - Age 超过100（118岁等984条）-> 正常年龄（<=100）的中位数
+    - Net_Sales 上下0.1%、Commision 上方0.1% -> 固定为边界值（winsorizing）
+    - Destination 149 个国家 -> 前10国 + OTHER
+    """
+    df = df.copy()
+    df['Gender'] = df['Gender'].fillna('Unknown').replace('None', 'Unknown')
+    dur_med = df.loc[df['Duration'] > 0, 'Duration'].median()
+    df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, dur_med).clip(upper=731)
+    age_med = df.loc[df['Age'] <= 100, 'Age'].median()
+    df['Age'] = df['Age'].mask(df['Age'] > 100, age_med)
+    lo, hi = df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999)
+    df['Net_Sales'] = df['Net_Sales'].clip(lo, hi)
+    c_hi = df['Commision_in_value'].quantile(0.999)
+    df['Commision_in_value'] = df['Commision_in_value'].clip(upper=c_hi)
+    top10 = df['Destination'].value_counts().index[:10]
+    df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+    info = {'duration_median': dur_med, 'age_median': age_med, 'net_low': lo, 'net_high': hi,
+            'comm_high': c_hi, 'top10_destinations': list(top10)}
+    return df, info
+
+
+def encode(df):
+    """③ 构建 X（独热编码）与 y（理赔=1）。"""
+    y = (df['Claim'] == 'Yes').astype(int)
+    X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+    return X, y
+
+
+def split_index(y):
+    """④ 预先设定的划分：按行号分层 80:20（与 data/split.csv 结果相同）。"""
+    idx = np.arange(len(y))
+    tr, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=SEED)
+    return tr, te   # 顺序也与笔记本中 train_test_split 的结果保持一致
+
+
+def load_all(path=DATA_URL):
+    """①~④ 一次完成：整理后的 df、X、y、训练/测试行号、处理信息。"""
+    raw = load_raw(path)
+    df, info = clean(raw)
+    X, y = encode(df)
+    tr, te = split_index(y)
+    return raw, df, X, y, tr, te, info
+
+
+def baseline(y_true):
+    """⑤ 基线：全部回答“无理赔”时的准确率与召回率。"""
+    acc = float((y_true == 0).mean())
+    return {'accuracy': acc, 'recall': 0.0}
+</script>
+<details class="run"><summary>查看运行结果（实际运行正式代码 f2.py 的输出）</summary><pre>Gender    45107 ratio=0.7123
+claim rate by Gender (%): {&#x27;F&#x27;: 3.9, &#x27;M&#x27;: 3.13, &#x27;Unknown&#x27;: 0.64}
+IQR outliers:
+                      1.5   3.0
+Duration            5566  3278
+Net_Sales           5543  2609
+Commision_in_value  7063  3924
+Age                 7422  2113
+business rules: {&#x27;Duration &lt;= 0&#x27;: 66, &#x27;Duration &gt; 731&#x27;: 15, &#x27;Age &gt; 100&#x27;: 984, &#x27;Age == 118&#x27;: 984, &#x27;Net_Sales &lt; 0 (refund, keep)&#x27;: 678, &#x27;Net_Sales outside 0.1%&#x27;: 115, &#x27;Commission top 0.1%&#x27;: 59}
+{&#x27;duration_median&#x27;: 22.0, &#x27;age_median&#x27;: 36.0, &#x27;net_low&#x27;: -112.0, &#x27;net_high&#x27;: 399.6, &#x27;comm_high&#x27;: 186.71, &#x27;top10_destinations&#x27;: [&#x27;SINGAPORE&#x27;, &#x27;MALAYSIA&#x27;, &#x27;THAILAND&#x27;, &#x27;CHINA&#x27;, &#x27;AUSTRALIA&#x27;, &#x27;INDONESIA&#x27;, &#x27;UNITED STATES&#x27;, &#x27;PHILIPPINES&#x27;, &#x27;HONG KONG&#x27;, &#x27;INDIA&#x27;]}
+                    before_min  before_max  before_mean  before_std  after_min  after_max  after_mean  after_std
+Duration                  -2.0      4881.0        49.32      101.79        1.0     731.00       48.45      74.47
+Net_Sales               -389.0       810.0        40.70       48.85     -112.0     399.60       40.70      47.79
+Commision_in_value         0.0       283.5         9.81       19.80        0.0     186.71        9.78      19.51
+Age                        0.0       118.0        39.97       14.02        0.0      88.00       38.70      10.02
+rows before/after: 63326 63326</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>与 AI 一起学习<span class="en">AI tutor prompt</span></h2><p>将下面内容粘贴到 ChatGPT、Claude、Gemini 等工具中。只需修改 [ ] 中的内容。</p></div><div class="body"><div class="prompt"><pre id="prompt-2"># 역할
+당신은 보험 데이터 분석을 가르치는 친절한 튜터입니다. 저는 「AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델」 2편 「지우지 말고 고친다: 결측값과 이상치」을 공부하고 있습니다.
+
+# 배경
+- 데이터: 공개 학습용 여행자보험 데이터 63,326건 (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv)
+- 열: Agency(판매점) · Agency Type(판매점 형태) · Distribution Channel(판매 채널) · Product Name(상품) · Duration(보험 기간, 일) · Destination(여행 국가) · Net Sales(순매출, 음수=환불) · Commision (in value)(수수료) · Gender(성별, 71% 결측) · Age(나이) · Claim(보험금 청구 Yes/No = 맞힐 대상)
+- 청구(Claim=Yes)는 927건(1.46%)뿐인 불균형 데이터입니다.
+- 학습/시험 나누기는 층화 80:20, random_state=42 로 미리 정해져 있습니다(시험 12,666건, 청구 185건).
+- 내 수준: [예: 파이썬은 조금, 통계는 처음]
+
+# 해 줄 일
+1. Gender 결측(71%)을 삭제/최빈값/Unknown 으로 처리했을 때 남는 행과 청구율을 비교해 주세요.
+2. IQR 기준과 업무 기준(Duration ≤ 0, Age 118)의 이상치 개수를 비교해 주세요.
+3. 중앙값 대체·윈저라이징을 학습 데이터 기준으로 하는 코드를 보여 주세요.
+4. 불균형을 증강 없이 class_weight 로 다루는 원리를 설명해 주세요.
+
+# 반드시 지킬 것
+- 기호나 약어(TP, FN, Recall 등)는 처음 나올 때 한 줄로 설명하기
+- 미리 정한 학습/시험 나누기를 그대로 쓰기 (다시 나누지 않기)
+- 전처리(표준화·대체값 계산)는 학습 데이터로만 하기 (데이터 누수 금지)
+- 데이터 증강(SMOTE 등 가짜 행 만들기)은 쓰지 않기. 불균형은 class_weight 나 임계값으로 다루기
+- 모든 점수는 기준선(&quot;모두 청구 없음&quot;: 정확도 98.5%, 재현율 0%)과 함께 말하기
+- 코드는 Google Colab 에서 바로 실행되게, random_state=42 고정
+- 내가 바꿀 줄에는 # [변경] 주석 달기
+
+# 답변 형식
+1) 한 문단 요약  2) 단계별 설명(비유 하나 포함)  3) 실행할 코드  4) 결과를 읽는 법  5) 내가 스스로 확인할 질문 2개</pre></div><div class="btns"><button class="btn small" data-copy="prompt-2">复制提示词</button><button class="btn small" data-save="prompt-2" data-name="ai_prompt_2.txt">下载 .txt</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>术语词典<span class="en">Glossary</span></h2><p>先用比喻理解，再看含义。</p></div><div class="body"><dl class="gloss"><div><dt>缺失值</dt><dd><i>空白。</i>未记录值的格子。NaN。</dd></div><div><dt>众数填充</dt><dd><i>用最常见的答案填空白。</i>这里是 M。空白太多会改变该组的性质。</dd></div><div><dt>保留为类别</dt><dd><i>“不知道”也是一种答案。</i>把缺失作为单独类别（如 Unknown）保留的方法。</dd></div><div><dt>IQR</dt><dd><i>中间一半的宽度。</i>第 3 四分位数 − 第 1 四分位数。常以 1.5×IQR 之外的值为异常值。</dd></div><div><dt>业务标准</dt><dd><i>现实中不可能的值。</i>按规则定义的异常值，如 0 天及以下的保险期限、118 岁。</dd></div><div><dt>中位数替换</dt><dd><i>换成正中间的值。</i>比平均值更不容易被极端值影响。</dd></div><div><dt>缩尾处理</dt><dd><i>把两端贴到围栏上。</i>把边界外的值固定为边界值。行会保留。</dd></div><div><dt>数据增强</dt><dd><i>制造假数据行。</i>如 SMOTE 等。本系列不使用。</dd></div><div><dt>类别权重</dt><dd><i>判错时的惩罚差异。</i>class_weight。判错稀有类别时惩罚更重。</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a2">如果你是讲师/导师 → 教育者用答案（第2集）：答案 · 评分标准 · 讲课话术</a>
+<div class="card"><h3>文 · 安尚善（M-Robo 公司 CEO）</h3><p class="cap">M-Robo 公司 CEO。我们将金融与保险数据及 AI 在现场的应用方法，制作成只需点按钮就能跟着做的教材。</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>辛苦了！</h2>
+<img class="scene" src="assets/s2.webp" alt="不扔掉行李、而是修好它的助手，和用放大镜看收据的博士" width="1440" height="800" loading="lazy">
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><ul><li>删除就会丢失信息：性别缺失组的理赔率为 0.64%，与其他组不同</li><li>IQR 抓的是罕见值，业务标准抓的是不可能的值。只修正不可能的值</li><li>不做数据增强。不平衡用 class_weight 和阈值来处理</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助教</b><p>“空白也是信息”这句话，我从今天起信了。删除按钮已经从算盘宝手里没收了。</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>果蝇研究员</b><p>现在数据干净了……要带几个模型来？五个？也算我一个。</p></div></div></div>
+<div class="nav-eps"><a class="btn" href="1_claim_question.html">← 上一集：理赔率只有1.5%：准确率的陷阱</a><a class="btn" href="index.html">首页</a><a class="btn primary" href="3_five_models.html">下一集：五个模型，五条边界 →</a></div></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与开放性问题汇总于一处。可搜索，点击条目查看邻接关系，通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页内容（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "2_data_cleaning", "nodes": [{"id": "lab:concept/iqr", "type": "Term", "label": {"ko": "IQR", "en": "interquartile range"}, "page": "2_data_cleaning", "anchor": "#m2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사분위 범위 = Q3 − Q1. 가운데 50%의 폭.", "zh": "四分位距 = Q3 − Q1。中间 50% 的宽度。"}}, {"id": "lab:concept/missing-and-outliers", "type": "Concept", "label": {"ko": "결측값과 이상치", "en": "missing values and outliers", "zh": "缺失值与异常值"}, "page": "2_data_cleaning", "anchor": "#outro", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결측값은 빠진 값, 이상치는 전체 패턴에서 크게 벗어난 값. 원인 확인 후 처리.", "zh": "缺失值是缺少的值，异常值是明显偏离整体模式的值。先确认原因再处理。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "2_data_cleaning", "anchor": "#author-sec", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "zh": "提示词"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "zh": "告诉 AI 要制作什么的文字。"}}, {"id": "lab:concept/data-augmentation", "type": "Concept", "label": {"ko": "데이터 증강", "en": "Data augmentation", "zh": "数据增强"}, "page": "2_data_cleaning", "anchor": "#checklist", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.", "zh": "对原始样本稍作改动来增加样本数量。增加出来的样本与原样本相似。"}}, {"id": "lab:concept/train-test-split", "type": "Method", "label": {"ko": "학습/시험 나누기", "en": "Train-test split", "zh": "训练/测试划分"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "20%를 시험지로 봉인하고 80%로만 학습", "zh": "将20%封存为考卷，只用80%学习"}}, {"id": "lab:concept/weight", "type": "Concept", "label": {"ko": "가중치", "en": "Weight", "zh": "权重"}, "page": "2_data_cleaning", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이 입력을 얼마나 크게 들을지 정하는 값. 시냅스의 강도에 해당한다.", "zh": "决定对这个输入重视多少的值。相当于突触的强度。"}}, {"id": "lab:method/knn", "type": "Method", "label": {"ko": "KNN", "en": "k-nearest neighbors"}, "page": "2_data_cleaning", "anchor": "#dur-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.", "zh": "用与新数据最近的 K 个邻居的多数表决（或平均）来预测的算法。"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均值"}, "page": "2_data_cleaning", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "zh": "把所有值相加再除以个数得到的值。表示数据的中心。"}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)", "zh": "random_state（起始编号）"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.", "zh": "随机打乱的起始编号。编号相同则结果可重现。它是可重现性工具，而不是调参对象。"}}, {"id": "lab:method/svm", "type": "Method", "label": {"ko": "SVM", "en": "support vector machine"}, "page": "2_data_cleaning", "anchor": "#dur-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.", "zh": "寻找两个类别之间间隔（边距）最宽的边界的分类算法。"}}, {"id": "lab:concept/quartile", "type": "Concept", "label": {"ko": "사분위수", "en": "quartile", "zh": "四分位数"}, "page": "2_data_cleaning", "anchor": "#glossary", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터를 크기순으로 4등분하는 값. Q1(25%), Q2(중앙값), Q3(75%).", "zh": "把数据按大小分成四等份的值。Q1（25%）、Q2（中位数）、Q3（75%）。"}}, {"id": "lab:concept/accuracy-paradox", "type": "Concept", "label": {"ko": "정확도의 함정", "en": "Accuracy paradox", "zh": "准确率的陷阱"}, "page": "2_data_cleaning", "anchor": "#outro", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다", "zh": "当阳性很少时，即使全部判为阴性准确率也会很高，因此仅凭准确率无法选择模型"}}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "zh": "提示工程"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-augmentation", "type": "Topic", "label": {"ko": "데이터 증강", "en": "Data augmentation", "zh": "数据增强"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split", "zh": "训练·验证·测试划分"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases", "zh": "权重与偏置"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knn", "type": "Topic", "label": {"ko": "k-최근접 이웃", "en": "k-nearest neighbors", "zh": "k 近邻"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "zh": "代表值"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/svm", "type": "Topic", "label": {"ko": "서포트 벡터 머신", "en": "Support vector machine", "zh": "支持向量机"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "zh": "准确率·损失指标"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#author-sec", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/data-augmentation", "p": "lab:broader", "o": "lab:topic/data-augmentation", "anchor": "#checklist", "confidence": "medium"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/weight", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:method/knn", "p": "lab:broader", "o": "lab:topic/knn", "anchor": "#dur-cap", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:method/svm", "p": "lab:broader", "o": "lab:topic/svm", "anchor": "#dur-cap", "confidence": "medium"}, {"s": "lab:concept/accuracy-paradox", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#outro", "confidence": "medium"}, {"s": "lab:concept/quartile", "p": "lab:partOf", "o": "lab:concept/missing-and-outliers", "anchor": "#glossary", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/iqr", "p": "lab:partOf", "o": "lab:concept/missing-and-outliers", "anchor": "#m2", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/knn", "p": "lab:prerequisiteOf", "o": "lab:method/svm", "anchor": "#dur-cap", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/random-state", "p": "lab:partOf", "o": "lab:concept/train-test-split", "anchor": "#prompt", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델","schema:about":[{"@id":"lab:concept/iqr"},{"@id":"lab:concept/missing-and-outliers"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/data-augmentation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/iqr","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"IQR","@language":"ko"},{"@value":"interquartile range","@language":"en"}],"skos:definition":[{"@value":"사분위 범위 = Q3 − Q1. 가운데 50%의 폭.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#m2","lab:partOf":[{"@id":"lab:concept/missing-and-outliers"}]},{"@id":"lab:concept/missing-and-outliers","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"결측값과 이상치","@language":"ko"},{"@value":"missing values and outliers","@language":"en"}],"skos:definition":[{"@value":"결측값은 빠진 값, 이상치는 전체 패턴에서 크게 벗어난 값. 원인 확인 후 처리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#outro"},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#author-sec","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/data-augmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"skos:definition":[{"@value":"원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#checklist","lab:broader":[{"@id":"lab:topic/data-augmentation"}],"skos:broader":[{"@id":"lab:topic/data-augmentation"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"Train-test split","@language":"en"}],"skos:definition":[{"@value":"20%를 시험지로 봉인하고 80%로만 학습","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/weight","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weight","@language":"en"}],"skos:definition":[{"@value":"이 입력을 얼마나 크게 들을지 정하는 값. 시냅스의 강도에 해당한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#practice","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:method/knn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KNN","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"skos:definition":[{"@value":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#dur-cap","lab:broader":[{"@id":"lab:topic/knn"}],"skos:broader":[{"@id":"lab:topic/knn"}],"lab:prerequisiteOf":[{"@id":"lab:method/svm"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#practice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:partOf":[{"@id":"lab:concept/train-test-split"}]},{"@id":"lab:method/svm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SVM","@language":"ko"},{"@value":"support vector machine","@language":"en"}],"skos:definition":[{"@value":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#dur-cap","lab:broader":[{"@id":"lab:topic/svm"}],"skos:broader":[{"@id":"lab:topic/svm"}]},{"@id":"lab:concept/quartile","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"사분위수","@language":"ko"},{"@value":"quartile","@language":"en"}],"skos:definition":[{"@value":"데이터를 크기순으로 4등분하는 값. Q1(25%), Q2(중앙값), Q3(75%).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#glossary","lab:partOf":[{"@id":"lab:concept/missing-and-outliers"}]},{"@id":"lab:concept/accuracy-paradox","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정확도의 함정","@language":"ko"},{"@value":"Accuracy paradox","@language":"en"}],"skos:definition":[{"@value":"양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#outro","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/data-augmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/knn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"k-최근접 이웃","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/svm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"서포트 벡터 머신","@language":"ko"},{"@value":"Support vector machine","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第 2 篇 · 不删除，而是修正：缺失值与异常值 | 保险科技 #1", "number": "02", "series": "AI（人工智能）x 商业 #1 保险科技_01_分类模型", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/iqr", "lab:concept/missing-and-outliers", "lab:concept/training-development", "lab:concept/prompt", "lab:concept/data-augmentation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_01/2_data_cleaning.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 第2集 · 不要删除，要修正：缺失值与异常值 | 保险科技 #1. AI（人工智能）x 商业 #1 保险科技_01_分类模型, v1.1.", "title_ko": "2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델", "suggestedCitation_ko": "안상선 (2026). 2편 · 지우지 말고 고친다: 결측값과 이상치 | 인슈어테크 #1. AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델, v1.1.", "language": ["zh"], "translationOf": "2_data_cleaning.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>不要删除，要修正：缺失值与异常值</b> · AI（人工智能）x 商业 #1 保险科技_01_分类模型</p><p>文 · 安尚善（M-Robo 公司 CEO）</p>
+<p><b>教学用模型：</b>本系列直接使用公开学习用旅行保险数据（63,326条），不生成虚拟数据，也不做数据增强。浏览器中的实操是教学用实现，可能与正式代码的数字略有不同，遇到时会在对应位置注明。 </p><p><b>注意：</b>仅为教学示例，不构成关于保险投保、保费或理赔的建议。实际的保险审核与保费测算遵循监管规定与精算标准。对特定群体不利的特征（例如性别、年龄）的使用可能被禁止或受限。</p>
+<p><b>数据：</b>公开学习用 Travel Insurance 数据（<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">原始 CSV</a>）· 训练/测试划分 <a href="data/split.csv">data/split.csv</a></p>
+<p><b>参考：</b>scikit-learn User Guide（Nearest Neighbors、SVM、Linear Models、Decision Trees、Model evaluation）· 手册「交互式教育 HTML 系列制作手册 v3」</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a> —— 署名示例：“AI（人工智能）x 商业 #1 保险科技_01_分类模型，文 · 安尚善（M-Robo 公司 CEO），CC BY-NC 4.0”</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-01/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>回答正确。</b>'+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>请再想一想。</b>'+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='已复制';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='请直接选中后复制'})}catch(e){btn.textContent='请直接选中后复制'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 下载公共代码（Colab）','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">判定：无理赔</div><div class="h">判定：理赔风险</div>\n <div class="h rh">实际未理赔</div><div class="c ok"><b>${nf(m.tn)}</b><span>正常通过</span></div><div class="c"><b>${nf(m.fp)}</b><span>追加审核（误报）</span></div>\n <div class="h rh">实际理赔</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ 漏掉的理赔</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>找到的理赔</span></div>`}
+
+const D={"g":{"mode":"M","delete":{"rows":18219,"claims":639},"mode_fill":{"F":{"rows":8872,"rate":3.9},"M":{"rows":54454,"rate":1.07}},"unknown":{"F":{"rows":8872,"rate":3.9},"M":{"rows":9347,"rate":3.13},"Unknown":{"rows":45107,"rate":0.64}},"total_rows":63326,"total_claims":927},"iqr":{"1.0":{"Duration":7390,"Net_Sales":8657,"Commision_in_value":8949,"Age":12596},"1.5":{"Duration":5566,"Net_Sales":5543,"Commision_in_value":7063,"Age":7422},"2.0":{"Duration":4557,"Net_Sales":4440,"Commision_in_value":5788,"Age":4352},"3.0":{"Duration":3278,"Net_Sales":2609,"Commision_in_value":3924,"Age":2113}},"age":{"bins":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120],"before":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,25133,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,984,0],"after":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,26117,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"dur":{"labels":["≤0","1–7","8–14","15–30","31–60","61–120","121–365","366–731",">731"],"before":[66,12109,11293,14088,12071,8176,4194,1314,15],"after":[0,12109,11293,14154,12071,8176,4194,1329,0]}};
+// ---------- 방법 1: 결측값 ----------
+const GCAP={delete:'仅保留填写了性别的18,219人（28.8%）。理赔率较低的 Unknown 组被整体删除，导致剩余数据的理赔率被抬高到 <b>3.51%</b>。',
+ mode_fill:'若将45,107个空白全部填为 M，M 组理赔率会从 3.13% 变为 <b>1.07%</b>。这相当于改变了男性客户的性质。',
+ unknown:'三个组原样呈现：F 3.90%，M 3.13%，<b>Unknown 0.64%</b>。“为空”这件事本身就是线索。'};
+function showG(k){document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===k));
+ const g=D.g,T=g.total_rows,C=g.total_claims;let rows=T,claims=C,grp;
+ if(k==='delete'){rows=g.delete.rows;claims=g.delete.claims;grp={F:g.unknown.F,M:g.unknown.M}}
+ else if(k==='mode_fill'){grp=g.mode_fill}else grp=g.unknown;
+ setBar(document.getElementById('g-rows'),rows/T,null);setBar(document.getElementById('g-claims'),claims/C,null);
+ document.getElementById('g-cnt').textContent=nf(rows)+'行 · 理赔 '+nf(claims)+'条（理赔率 '+(claims/rows*100).toFixed(2)+'%)';
+ const mx=5;document.getElementById('g-rates').innerHTML=Object.entries(grp).map(([n,v])=>`<div class="bar" style="--c:var(--c-3)"><span>${n} (${nf(v.rows)})</span><div class="track"><div class="fill" style="width:${v.rate/mx*100}%"></div><div class="base" style="left:calc(${1.46/mx*100}% - 1px)"></div></div><span class="v">${v.rate.toFixed(2)}%</span></div>`).join('');
+ document.getElementById('g-cap').innerHTML=GCAP[k]}
+document.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>showG(b.dataset.gm)));showG('unknown');
+// ---------- 방법 2: IQR ----------
+const WS=['1.0','1.5','2.0','3.0'],BIZ={Duration:[81,'0天及以下 66 + 超过731天 15'],Net_Sales:[115,'上下 0.1%（负数退款 678 条保留）'],Commision_in_value:[59,'上位 0.1%'],Age:[984,'超过100岁（全部为118岁）']};
+function showIQR(){const w=WS[document.getElementById('iqr-w').value];document.getElementById('iqr-wv').textContent=w;const c=D.iqr[w];let tot=0;
+ document.getElementById('iqr-body').innerHTML=Object.keys(BIZ).map(k=>{tot+=c[k];return `<tr><td class="mono">${k}</td><td class="r">${nf(c[k])}</td><td class="r">${(c[k]/63326*100).toFixed(1)}%</td><td class="r">${nf(BIZ[k][0])}</td><td>${BIZ[k][1]}</td></tr>`}).join('');
+ document.getElementById('iqr-cap').innerHTML='系数 '+w+'时，四列合计的 IQR 异常值为 <b>'+nf(tot)+'条</b>。按业务标准为1,239条。即使加大权重，IQR 仍会标出数千条实际上可能成立的值。'}
+document.getElementById('iqr-w').addEventListener('input',showIQR);showIQR();
+// ---------- 방법 3: 전후 히스토그램 ----------
+let BA='before';
+function histo(id,labels,before,after,tipId,xlab){const cv=document.getElementById(id);const {c,w,h}=prep(cv,240);const vals=BA==='before'?before:after;
+ const L=46,R=8,T=10,B=34,mx=Math.max(...before,...after);const n=vals.length,bw=(w-L-R)/n;
+ c.fillStyle=cssv('--surface');c.fillRect(0,0,w,h);c.strokeStyle=cssv('--grid');c.fillStyle=cssv('--muted');c.font=(w<420?'10px ':'11px ')+cssv('--f-body');c.textAlign='right';
+ const step=mx>20000?10000:mx>8000?4000:2000;for(let v=0;v<=mx;v+=step){const y=T+(1-v/mx)*(h-T-B);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.fillText(nf(v),L-4,y+4)}
+ const col=cssv(BA==='before'?'--c-claim':'--c-no');window['_bars_'+id]=[];
+ vals.forEach((v,i)=>{const x=L+i*bw,bh=v/mx*(h-T-B);c.fillStyle=col;const ww=Math.max(1,bw-2);c.beginPath();c.roundRect?c.roundRect(x+1,h-B-bh,ww,bh,[Math.min(4,ww/2),Math.min(4,ww/2),0,0]):c.rect(x+1,h-B-bh,ww,bh);c.fill();window['_bars_'+id].push([x,x+bw,labels[i],v])});
+ c.fillStyle=cssv('--muted');c.textAlign='center';const every=Math.ceil(n/10);labels.forEach((l,i)=>{if(i%every===0||n<12)c.fillText(l,L+i*bw+bw/2,h-B+14)});c.fillText(xlab,(L+w-R)/2,h-4);
+ const cv2=cv,tip=document.getElementById(tipId);cv2.onmousemove=ev=>{const r=cv2.getBoundingClientRect(),mx2=ev.clientX-r.left;const b=window['_bars_'+id].find(b=>mx2>=b[0]&&mx2<b[1]);if(!b){tip.hidden=true;return}tip.hidden=false;tip.style.left=mx2+'px';tip.style.top=(ev.clientY-r.top)+'px';tip.textContent=b[2]+' : '+nf(b[3])+'人'};cv2.onmouseleave=()=>tip.hidden=true}
+function drawBA(){const ab=D.age.bins.slice(0,-1).map(v=>String(v));histo('age-cv',ab,D.age.before,D.age.after,'age-tip','年龄（岁）');histo('dur-cv',D.dur.labels,D.dur.before,D.dur.after,'dur-tip','保险期限（天）');
+ document.getElementById('age-cap').innerHTML=BA==='before'?'118岁的柱子上聚集了 <b>984 人</b>。36岁附近的大山峰是原数据本来的特征。':'118岁的柱子消失了，984 人被移到了中位数 36 岁。';
+ document.getElementById('dur-cap').innerHTML=BA==='before'?'“≤0”区间有 66 人，“>731”区间有 15 人。柱子很矮不容易看清，把鼠标放上去看看。':'“≤0”的 66 人被移到 15–30 天区间（中位数 22 天），“>731”的 15 人被移到 731 天（366–731 区间）。'}
+document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>{BA=b.dataset.ba;document.querySelectorAll('[data-ba]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBA()}));
+drawBA();onTheme(drawBA);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

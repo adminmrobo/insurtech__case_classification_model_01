@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "4_threshold_lab.html", "en": "4_threshold_lab.en.html", "zh": "4_threshold_lab.zh.html", "ja": "4_threshold_lab.ja.html", "uz": "4_threshold_lab.uz.html", "ru": "4_threshold_lab.ru.html", "vi": "4_threshold_lab.vi.html"}, "cur": "ja", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it1_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='この言語版はまだ準備中です（'+l+'）。韓国語版をご覧ください。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='言語版ファイルが見つかりませんでした：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>4編・閾値とコストの実験室 | インシュアテック #1</title>
+<meta name="description" content="AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル 4編。何%の顧客を審査するか、見落とした請求1件がどれほど高いかをダイヤルで変えながら最適点を探す。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="4編・閾値とコストの実験室 | インシュアテック #1">
+<meta name="dc.title" content="4編・閾値とコストの実験室 | インシュアテック #1">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="4_threshold_lab.html"><link rel="alternate" hreflang="en" href="4_threshold_lab.en.html"><link rel="alternate" hreflang="zh-CN" href="4_threshold_lab.zh.html"><link rel="alternate" hreflang="ja" href="4_threshold_lab.ja.html"><link rel="alternate" hreflang="uz" href="4_threshold_lab.uz.html"><link rel="alternate" hreflang="ru" href="4_threshold_lab.ru.html"><link rel="alternate" hreflang="vi" href="4_threshold_lab.vi.html"><link rel="alternate" hreflang="x-default" href="4_threshold_lab.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">インシュアテック #1<b>· 4</b></a><div class="links"><a href="#make">モデルを選ぶ</a><a href="#dials">ダイヤル</a><a href="#judge">判定する</a><a href="#help">ヘルプ・課題</a><a href="#formal">正式な方法</a><a href="#check">確認問題</a><a href="#practice">コード</a><a href="#prompt">プロンプト</a><a href="#glossary">用語</a><a href="answers.html#a4">教育者用の正解</a></div><select id="lang-sel" aria-label="言語を選択" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="シリーズ回一覧"><a href="1_claim_question.html" class="">1 正解率の罠</a><a href="2_data_cleaning.html" class="">2 欠損値・外れ値</a><a href="3_five_models.html" class="">3 モデル5つ</a><a href="4_threshold_lab.html" class="on" aria-current="page">4 閾値実験室</a><a href="5_surrogate_tree.html" class="">5 代理モデル</a><a href="6_judge_app.html" class="">6 判定アプリ</a></div><p class="kicker">EPISODE 4 · 実験室型 · Threshold &amp; cost lab</p>
+<h1>閾値とコストの実験室</h1><p class="lead">モデルは顧客ごとに「請求リスクのスコア」を出します。そのスコアで<b>上から何%を審査するか</b>は人が決めます。この実験室では審査の割合とコスト単価をダイヤルで回しながら、見落とした請求と審査の手間の間の最適点を自分で探します。</p><div class="chat"><div class="say bomi"><div class="av" data-face="curious" aria-hidden="true"><img src="assets/av_bomi_curious.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>博士、閾値0.5は誰が決めたんですか？0.4にすれば請求者をもっと見つけられるのではないですか？</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>もっと見つけられます。その代わり、もっと審査しなければなりません。見落とした請求1件と審査1件のどちらが高いかで答えが変わります。</p></div></div><div class="say robo"><div class="av" data-face="success" aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p>ピピッ！「高い」を検知。アバボットのランプ点灯。ここからは私の専門です。</p></div></div></div><p class="byline">執筆 · 安相善（(株)M-Robo 代表） · AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル</p><div class="guide"><span style="--c:var(--c-claim)">見つけた請求 / 再現率</span><span style="--c:var(--c-3)">適合率</span><span style="--c:var(--c-4)">審査の割合</span><span style="--c:var(--ink)">ベースライン</span></div></div></header><section class="part" id="make"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">1</div><h2>モデルを選ぶ<span class="en">Pick a model</span></h2><p>スコアの順序が良いモデルほど、同じ審査の割合でより多く見つけます。</p></div><div class="body"><p>3編の58特徴量モデル5つが試験顧客12,666人に付けたスコアをそのまま持ってきました。モデルを選んでください。</p>
+<div class="btns" role="group" aria-label="モデルを選ぶ"><button class="btn" data-model="lr" aria-pressed="true">ロジスティック</button><button class="btn" data-model="svc" aria-pressed="false">SVC (RBF)</button><button class="btn" data-model="lsvm" aria-pressed="false">線形SVM</button><button class="btn" data-model="dt" aria-pressed="false">決定木</button><button class="btn" data-model="knn" aria-pressed="false">KNN</button></div>
+<p class="cap" id="model-cap"></p></div></div></section><section class="part" id="dials"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">2</div><h2>ダイヤルを回す<span class="en">Dials</span></h2><p>一度に一つのダイヤルだけを変えてください。記録表が何個変えたかを数えます。</p></div><div class="body"><div class="cols"><div class="dial"><label for="d-q">審査の割合（スコア上位何%を審査するか） <output id="d-qv"></output></label><input type="range" id="d-q" min="0" max="120" step="1" value="60"><span class="cap" id="d-qnote"></span></div>
+<div class="dial"><label for="d-cm">見落とした請求1件のコスト（仮の単価） <output id="d-cmv"></output></label><input type="range" id="d-cm" min="1" max="200" step="1" value="50"></div>
+<div class="dial"><label for="d-cr">審査1件のコスト（仮の単価） <output id="d-crv"></output></label><input type="range" id="d-cr" min="1" max="10" step="1" value="1"></div></div>
+<div class="btns"><button class="btn small" id="go-default">このモデルの標準の閾値の位置へ</button><button class="btn small" id="go-tuned">ロジスティックの目標再現率80%の位置へ（29.8%）</button><button class="btn small" id="go-best">今のコストで最小コストの位置へ</button></div>
+<p class="note">コストは実際の金額ではなく<b>相対単価</b>です。このデータには請求金額がないので、「見落とした請求1件が審査1件の何倍高いか」だけを決めます。</p></div></div></section><section class="part" id="judge"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">3</div><h2>判定する<span class="en">Results &amp; record</span></h2><p>数字はすべて試験データ12,666人（請求185人）で数えた値です。</p></div><div class="body"><div class="cols"><div class="card"><h3>混同行列</h3><div class="cm" id="cm4"></div></div>
+<div class="card"><h3>スコア（縦線 = 基準線）</h3><div class="bars">
+<div class="bar" id="l-rec" style="--c:var(--c-claim)"><span>再現率</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div>
+<div class="bar" id="l-prec" style="--c:var(--c-3)"><span>適合率</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div>
+<div class="bar" id="l-flag" style="--c:var(--c-4)"><span>審査割合</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div></div>
+<div class="stat"><div><span class="l">総コスト（この設定）</span><span class="v" id="c-now"></span></div><div><span class="l">ベースライン（誰も審査しない）</span><span class="v" id="c-base"></span></div><div><span class="l">全員審査</span><span class="v" id="c-all"></span></div></div></div></div>
+<div class="card"><h3>審査の割合に応じた総コスト（今のモデル・今の単価）</h3><div class="canvas-box"><canvas id="cost-cv" aria-label="審査の割合に応じた総コストの曲線"></canvas><div class="tip" id="cost-tip" hidden></div></div><p class="cap" id="cost-cap" aria-live="polite"></p></div>
+<div class="cols"><div class="say bomi" id="bomi-react"><div class="av" aria-hidden="true"><img id="bomi-img" src="assets/av_bomi_curious.webp" alt="" width="160" height="160"><small id="bomi-face" hidden>気になる</small></div><div class="sbub"><b>助手</b><p id="bomi-line"></p></div></div><div class="say robo robo-w" id="robo-4" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p data-rs="idle">待機中です。ダイヤルを回してください。コストのダイヤルならなお良いです。</p><p data-rs="thinking" hidden>ピピッ、計算中…</p><p data-rs="wrong" hidden>見落とした請求が多すぎてベースラインより高くつきます！</p><p data-rs="confused" hidden>審査が多すぎます。ほぼ全員を見るのは判定ではありません。</p><p data-rs="success" hidden>ピピッ！ベースラインより総コストが大きく下がりました。</p></div></div></div>
+<div class="btns"><button class="btn primary" id="rec-add">この設定を記録する</button><button class="btn small" id="rec-clear">記録を消す</button></div>
+<div class="tblwrap"><table><thead><tr><th class="r">#</th><th>モデル</th><th class="r">審査の割合</th><th class="r">見落としコスト</th><th class="r">審査コスト</th><th class="r">再現率</th><th class="r">適合率</th><th class="r">総コスト</th><th class="r">ベースライン比</th><th>変えたダイヤルの数</th></tr></thead><tbody id="rec-body"></tbody></table></div></div></div></section><section class="part" id="help"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">4</div><h2>ヘルプ・実験課題<span class="en">Tasks</span></h2><p>基本課題2つ、チャレンジ課題2つ。</p></div><div class="body"><ul><li><b>基本課題1</b> ・ロジスティックで、単価は50:1のまま、審査の割合だけを10%→20%→30%と変えて記録してください。再現率と適合率はどう動きますか？</li><li><b>基本課題2</b> ・ロジスティック、審査の割合29.8%（目標再現率80%の位置）で、見落とした請求のコストだけを20→50→100と変えて記録してください。この位置がベースラインより安くなるのはいつですか？</li><li><b>チャレンジ課題1</b> ・単価50:1で、五つのモデルそれぞれの「最小コストの位置」ボタンを押して記録してください。一番安いモデルはどれですか？そのモデルの再現率は80%より高いですか、低いですか？</li><li><b>チャレンジ課題2</b> ・自分でルールを作る：見落とした請求のコストをいくらにすると、ロジスティックの最小コストの位置が29.8%付近に来ますか？その単価が現実的かどうか話し合ってください。</li></ul><p class="cap">ヘルプ：審査の割合を上げると再現率は上がり（見落とした請求が減る）、適合率はおおむね下がります（誤検知が増える）。総コスト曲線のいちばん低い点が、今の単価での最適点です。解答例と採点のポイントは<a href="answers.html#a4">教育者用の正解4編</a>にあります。</p><div class="chat"><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>ショウジョウバエ研究員</b><p>見落とした請求が100倍高いなら、ほぼ全員審査しなければなりませんか？それならモデルは何のために必要なんですか？私は本気で聞いています。</p></div></div></div></div></div></section><section class="part" id="formal"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">5</div><h2>正式な方法：閾値は学習データで決める<span class="en">Choosing the threshold properly</span></h2><p>試験データは最後に一度だけ。</p></div><div class="body"><p>実験室は理解を助けるために<b>試験データ</b>でダイヤルを回しました。しかし実際に閾値を決めるとき試験データを使うと、試験の点数が「事前に見た試験」になって膨らんでしまいます。正式な方法は次のとおりです。</p>
+<ol><li>学習データで5分割交差検証を行い、各顧客の確率を求める（その顧客を学習に使っていないモデルの確率）</li><li>その確率で目標再現率80%を満たす最も高い閾値を選ぶ → <b>0.4049</b></li><li>その閾値を試験データに一度だけ適用する → 185人のうち <b>151人</b>を検知（再現率81.6%）、審査の割合29.8%</li></ol>
+<div class="tblwrap"><table><thead><tr><th>閾値</th><th class="r">見つけた請求</th><th class="r">見落とした請求</th><th class="r">追加の審査</th><th class="r">再現率</th><th class="r">適合率</th><th class="r">審査の割合</th><th class="r">総コスト（50:1）</th></tr></thead><tbody>
+<tr><td>ベースライン（誰も審査しない）</td><td class="r">0</td><td class="r">185</td><td class="r">0</td><td class="r">0.000</td><td class="r">—</td><td class="r">0.0%</td><td class="r">9,250</td></tr>
+<tr><td>標準0.5</td><td class="r">135</td><td class="r">50</td><td class="r">2,519</td><td class="r">0.730</td><td class="r">0.051</td><td class="r">21.0%</td><td class="r">5,154</td></tr>
+<tr class="hl"><td>目標再現率80% → 0.405</td><td class="r">151</td><td class="r">34</td><td class="r">3,620</td><td class="r">0.816</td><td class="r">0.040</td><td class="r">29.8%</td><td class="r">5,471</td></tr></tbody></table></div>
+<p>目標再現率80%は「請求者を見落とさない」という<b>方針</b>です。単価50:1では、コストだけ見れば標準の0.5のほうが安く、実験室の最小コストの位置（審査約13%）はさらに安くなります。何を優先するかは数字ではなく補償センターが決めます。5編からは、この方針（再現率80%）で決めた判定をそのまま使います。</p></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">6</div><h2>確認問題<span class="en">Check</span></h2><p>答えを選ぶと解説が出ます。</p></div><div class="body"><div class="q" id="q4-1" data-ok="1" data-ex="로지스틱에서 심사 10% → 30%로 올리면 찾은 청구가 104명 → 152명이 되지만, 걸러 낸 고객 중 청구 비율은 낮아집니다."><p class="qt">Q1. 審査の割合を上げると（閾値を下げると）、通常どうなりますか？</p><div class="opts"><button data-i="0" data-why="더 많이 걸러 내면 진짜 청구도 더 걸리지만, 미청구 고객도 더 많이 섞입니다.">再現率も適合率も上がる</button><button data-i="1">再現率は上がり、適合率はおおむね下がる</button><button data-i="2" data-why="혼동행렬의 네 칸이 모두 바뀝니다.">何も変わらない</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q4-2" data-ok="1" data-ex="그래서 정식 방법은 학습 데이터의 5-Fold 교차검증 확률로 임계값 0.4049를 고르고, 시험 데이터에는 마지막에 한 번만 적용합니다."><p class="qt">Q2. 閾値を試験データで一番良く出る値に決めると、何が問題ですか？</p><div class="opts"><button data-i="0" data-why="속도의 문제가 아닙니다.">計算が遅くなる</button><button data-i="1">試験データを事前に見たことになり、新しい顧客ではそのスコアが出ないかもしれない</button><button data-i="2" data-why="시험 데이터는 “처음 보는 고객” 역할을 해야 해서, 고르는 데 쓰면 그 역할을 잃습니다.">問題ない。試験データが最も正確だ</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q4-3" data-ok="1" data-ex="비용 단가는 가정입니다. 단가가 100 : 1이면 최소 비용 위치가 약 32.5%로 옮겨 가 80% 정책과 가까워집니다. 숫자는 판단을 돕고, 정책은 사람이 정합니다."><p class="qt">Q3. 単価50:1で、ロジスティックの目標再現率80%の位置（審査29.8%）は総コスト5,471で、標準0.5（5,154）より高くなります。それでも80%を選べるのはなぜですか？</p><div class="opts"><button data-i="0" data-why="계산은 맞습니다. 놓친 34명 × 50 + 심사 3,771명 × 1 = 5,471.">コストの計算が間違っているから</button><button data-i="1">見落とした請求が、顧客の信頼や規制違反のように単価に全部は含まれない損失を生むと考え、再現率を方針として決めたから</button><button data-i="2" data-why="반대로 정밀도는 0.051 → 0.040으로 내려갑니다.">再現率が高いほど適合率も高いから</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">7</div><h2>実務へ<span class="en">From page to Colab</span></h2><p>閾値を正式に決めるコード。</p></div><div class="body"><p>e4.pyの<b>TARGET_RECALL・COST_MISS・COST_REVIEW</b>の3行がこの実験室のダイヤルです。f4.pyは標準0.5・目標再現率の閾値・ベースラインのコストを一緒に出力します。</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e4" data-info="초보용 · 다이얼: TARGET_RECALL, COST_MISS, COST_REVIEW">e4.py</button><button role="tab" data-src="src-f4" data-info="정식 코드 · common.py 필요">f4.py</button><button role="tab" data-src="src-common" data-info="공통 코드">common.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">コピー</button><button class="btn small" data-act="py">.py をダウンロード</button><button class="btn small" data-act="nb">.ipynb をダウンロード</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e4" data-file="e4.py" data-formal="0">
+# AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル · 4編 初心者用コード（e4.py）
+# 執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+# ルール：def · for · lambda · インデントなし。一番上の [ダイヤル] の数行だけ変えて再実行してください。
+
+# [ダイヤル] 目標再現率、見落とした請求1件のコスト、審査1件のコスト（仮の単価）
+TARGET_RECALL = 0.80
+COST_MISS = 50
+COST_REVIEW = 1
+DATA_URL = 'https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv'
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+# ① データ読み込み + 第2回の整理ルール（行の削除なし、データ拡張なし）
+df = pd.read_csv(DATA_URL)
+df = df.rename(columns={'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel', 'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales', 'Commision (in value)': 'Commision_in_value'})
+df['Gender'] = df['Gender'].fillna('Unknown')
+df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, df.loc[df['Duration'] > 0, 'Duration'].median()).clip(upper=731)
+df['Age'] = df['Age'].mask(df['Age'] > 100, df.loc[df['Age'] <= 100, 'Age'].median())
+df['Net_Sales'] = df['Net_Sales'].clip(df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999))
+df['Commision_in_value'] = df['Commision_in_value'].clip(upper=df['Commision_in_value'].quantile(0.999))
+top10 = df['Destination'].value_counts().index[:10]
+df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+
+# ② エンコーディング + 事前に決めた分け方（層化 80:20、random_state=42）
+y = (df['Claim'] == 'Yes').astype(int)
+X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.metrics import precision_recall_curve, confusion_matrix
+
+# ③ 標準化 + 学習データの5分割交差検証確率（試験データは閾値決めに使わない）
+scaler = StandardScaler().fit(X_train)
+X_train_s = scaler.transform(X_train)
+X_test_s = scaler.transform(X_test)
+lr = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=42)
+oof = cross_val_predict(lr, X_train_s, y_train, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42), method='predict_proba')[:, 1]
+
+# ④ 目標再現率を満たす最も高い閾値
+pr_p, pr_r, pr_t = precision_recall_curve(y_train, oof)
+threshold = pr_t[np.where(pr_r[:-1] >= TARGET_RECALL)[0][-1]]
+print('threshold :', round(threshold, 4))
+
+# ⑤ 試験データに適用
+proba = lr.fit(X_train_s, y_train).predict_proba(X_test_s)[:, 1]
+tn, fp, fn, tp = confusion_matrix(y_test, (proba >= threshold).astype(int)).ravel()
+print('caught :', tp, '| missed :', fn, '| extra reviews :', fp, '| recall :', round(tp / (tp + fn), 3))
+
+# ⑥ コスト比較：誰も審査しない（ベースライン）vs この閾値
+print('cost baseline :', y_test.sum() * COST_MISS, '| cost model :', fn * COST_MISS + (tp + fp) * COST_REVIEW)
+</script><script type="text/plain" id="src-f4" data-file="f4.py" data-formal="1">
+"""
+AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル · 4編 正式コード（f4.py）
+執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+
+やること
+ ① ロジスティック（class_weight='balanced'）の学習データ5分割交差検証確率を求める
+ ② Recall >= 目標値（0.80）を満たす最も高い閾値を選ぶ（試験データは使わない）
+ ③ 試験データで標準の閾値0.5と選んだ閾値を比較する
+ ④ コストダイヤル：見逃した請求1件のコスト vs 審査1件のコスト (仮の単価) で総コストを比較する
+"""
+import os
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.metrics import precision_recall_curve, confusion_matrix
+import common
+
+PATH = os.environ.get('TI_DATA', common.DATA_URL)
+TARGET_RECALL = 0.80     # [ダイヤル] 目標再現率
+COST_MISS = 50           # [ダイヤル] 見逃した請求1件のコスト (仮の単価)
+COST_REVIEW = 1          # [ダイヤル] 追加審査1件のコスト (仮の単価)
+
+raw, df, X, y, tr, te, info = common.load_all(PATH)
+X_train, X_test, y_train, y_test = X.iloc[tr], X.iloc[te], y.iloc[tr], y.iloc[te]
+scaler = StandardScaler().fit(X_train)
+Xtr, Xte = scaler.transform(X_train), scaler.transform(X_test)
+
+# ① 交差検証の確率
+lr = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=common.SEED)
+cv5 = StratifiedKFold(n_splits=5, shuffle=True, random_state=common.SEED)
+oof = cross_val_predict(lr, Xtr, y_train, cv=cv5, method='predict_proba')[:, 1]
+
+# ② 閾値を選ぶ
+prec, rec, thr = precision_recall_curve(y_train, oof)
+i = np.where(rec[:-1] >= TARGET_RECALL)[0][-1]
+threshold = thr[i]
+print(f"threshold={threshold:.4f}  cv_recall={rec[i]:.3f}  cv_precision={prec[i]:.3f}")
+
+# ③ テストデータで比較
+lr.fit(Xtr, y_train)
+proba = lr.predict_proba(Xte)[:, 1]
+rows = []
+for name, t in [('default 0.5', 0.5), ('tuned', threshold)]:
+    tn, fp, fn, tp = confusion_matrix(y_test, (proba >= t).astype(int)).ravel()
+    cost = fn * COST_MISS + (tp + fp) * COST_REVIEW
+    rows.append({'threshold': name, 'value': round(float(t), 4), 'tp': tp, 'fn': fn, 'fp': fp, 'tn': tn,
+                 'recall': tp / (tp + fn), 'precision': tp / (tp + fp), 'flagged': (tp + fp) / len(y_test), 'cost': cost})
+base_cost = int(y_test.sum()) * COST_MISS
+rows.append({'threshold': 'baseline (review nobody)', 'value': None, 'tp': 0, 'fn': int(y_test.sum()), 'fp': 0,
+             'tn': int((y_test == 0).sum()), 'recall': 0.0, 'precision': 0.0, 'flagged': 0.0, 'cost': base_cost})
+print(pd.DataFrame(rows).round(3).to_string(index=False))
+
+# 確率上位N人だけを審査したときに見つかる請求数
+order = np.argsort(-proba)
+cum = np.cumsum(y_test.values[order])
+for n in [100, 500, 1000, 2000, 3000]:
+    print(f"top {n:>5} ({n / len(y_test):.1%}): claims found {cum[n - 1]:>3} ({cum[n - 1] / y_test.sum():.1%})")
+</script><script type="text/plain" id="src-common" data-file="common.py" data-formal="0">
+"""
+AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル · 共通コード (common.py)
+執筆 · 安相善（(株)M-Robo 代表） · CC BY-NC 4.0
+
+やること
+ ① 旅行者保険データを読み込む（公開の学習用データ、63,326件）
+ ② 欠損値・外れ値を業務の基準で直す（第2回）
+ ③ カテゴリ変数のワンホットエンコーディング、目的変数 Claim -> 0/1
+ ④ 事前に決めた学習/テストの分け方（層化 80:20、random_state=42 -> data/split.csv と同じ）
+ ⑤ 基準線：「全員請求なし」とだけ答える
+
+原則：データ拡張（SMOTEなど合成データの生成）は使わない。元の行だけを使う。
+"""
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+DATA_URL = "https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"
+SEED = 42
+
+RENAME = {'Agency Type': 'Agency_Type', 'Distribution Channel': 'Distribution_Channel',
+          'Product Name': 'Product_Name', 'Net Sales': 'Net_Sales',
+          'Commision (in value)': 'Commision_in_value'}
+NUM_COLS = ['Duration', 'Net_Sales', 'Commision_in_value', 'Age']
+CAT_COLS = ['Agency', 'Agency_Type', 'Distribution_Channel', 'Product_Name', 'Destination', 'Gender']
+
+
+def load_raw(path=DATA_URL):
+    """① 元データを読み込む（列名の空白・括弧をアンダースコアに）。"""
+    return pd.read_csv(path).rename(columns=RENAME)
+
+
+def clean(df):
+    """② 欠損値・外れ値を業務の基準で直す。行は1つも削除しない。
+
+    - Gender 欠損（約71%）-> 'Unknown' カテゴリ
+    - Duration 0以下 -> 正常値（>0）の中央値、731日（2年）超 -> 731
+    - Age 100超（118歳の984件など）-> 正常な年齢（<=100）の中央値
+    - Net_Sales の上下0.1%、Commision の上位0.1% -> 境界値に固定（ウィンザライズ）
+    - Destination 149か国 -> 上位10か国 + OTHER
+    """
+    df = df.copy()
+    df['Gender'] = df['Gender'].fillna('Unknown').replace('None', 'Unknown')
+    dur_med = df.loc[df['Duration'] > 0, 'Duration'].median()
+    df['Duration'] = df['Duration'].mask(df['Duration'] <= 0, dur_med).clip(upper=731)
+    age_med = df.loc[df['Age'] <= 100, 'Age'].median()
+    df['Age'] = df['Age'].mask(df['Age'] > 100, age_med)
+    lo, hi = df['Net_Sales'].quantile(0.001), df['Net_Sales'].quantile(0.999)
+    df['Net_Sales'] = df['Net_Sales'].clip(lo, hi)
+    c_hi = df['Commision_in_value'].quantile(0.999)
+    df['Commision_in_value'] = df['Commision_in_value'].clip(upper=c_hi)
+    top10 = df['Destination'].value_counts().index[:10]
+    df['Destination'] = df['Destination'].where(df['Destination'].isin(top10), 'OTHER')
+    info = {'duration_median': dur_med, 'age_median': age_med, 'net_low': lo, 'net_high': hi,
+            'comm_high': c_hi, 'top10_destinations': list(top10)}
+    return df, info
+
+
+def encode(df):
+    """③ X（ワンホット）と y（請求=1）を作る。"""
+    y = (df['Claim'] == 'Yes').astype(int)
+    X = pd.get_dummies(df.drop(columns='Claim'), drop_first=True, dtype=int)
+    return X, y
+
+
+def split_index(y):
+    """④ 事前に決めた分け方：行番号ベースの層化 80:20（data/split.csv と同じ結果）。"""
+    idx = np.arange(len(y))
+    tr, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=SEED)
+    return tr, te   # 順序もノートブックの train_test_split の結果と同じに保つ
+
+
+def load_all(path=DATA_URL):
+    """①〜④ まとめて：整理済みの df、X、y、学習/テストの行番号、処理情報。"""
+    raw = load_raw(path)
+    df, info = clean(raw)
+    X, y = encode(df)
+    tr, te = split_index(y)
+    return raw, df, X, y, tr, te, info
+
+
+def baseline(y_true):
+    """⑤ 基準線：全員を「請求なし」と答えるときの正解率と再現率。"""
+    acc = float((y_true == 0).mean())
+    return {'accuracy': acc, 'recall': 0.0}
+</script>
+<details class="run"><summary>実行結果を見る（正式コード f4.py を実際に実行した出力）</summary><pre>threshold=0.4049  cv_recall=0.801  cv_precision=0.039
+               threshold  value  tp  fn   fp    tn  recall  precision  flagged  cost
+             default 0.5  0.500 135  50 2519  9962   0.730      0.051    0.210  5154
+                   tuned  0.405 151  34 3620  8861   0.816      0.040    0.298  5471
+baseline (review nobody)    NaN   0 185    0 12481   0.000      0.000    0.000  9250
+top   100 (0.8%): claims found   9 (4.9%)
+top   500 (3.9%): claims found  50 (27.0%)
+top  1000 (7.9%): claims found  89 (48.1%)
+top  2000 (15.8%): claims found 126 (68.1%)
+top  3000 (23.7%): claims found 140 (75.7%)</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>AIと一緒にもっと学ぶ<span class="en">AI tutor prompt</span></h2><p>ChatGPT・Claude・Geminiなどにそのまま貼り付けてください。[ ] の中だけ変えればよいです。</p></div><div class="body"><div class="prompt"><pre id="prompt-4"># 役割
+あなたは保険データ分析を教える親切なチューターです。私は「AI(人工知能) x ビジネス #1 インシュアテック_01_分類モデル」第4回「閾値とコスト実験室」を勉強しています。
+
+# 背景
+- データ：公開学習用の旅行保険データ 63,326件 (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv)
+- 列：Agency(販売店) · Agency Type(販売店の形態) · Distribution Channel(販売チャネル) · Product Name(商品) · Duration(保険期間、日) · Destination(旅行先の国) · Net Sales(純売上、負の値=返金) · Commision (in value)(手数料) · Gender(性別、71%欠損) · Age(年齢) · Claim(保険金請求 Yes/No = 当てる対象)
+- 請求(Claim=Yes)は927件(1.46%)しかない不均衡データです。
+- 学習/テストの分割は層化 80:20、random_state=42 で事前に決まっています(テスト12,666件、請求185件)。
+- 私のレベル：[例：Pythonは少し、統計は初めて]
+
+# やってほしいこと
+1. ロジスティックの交差検証確率で、再現率 [0.80] を満たす閾値を見つけられるよう手伝ってください。
+2. 見逃した請求1件のコスト [50]、審査1件のコスト [1] のとき、総コストをベースラインと比較してください。
+3. コスト比を変えると最適な審査割合がどう動くかを、表で見せてください。
+4. 閾値をテストデータで選んではいけない理由を説明してください。
+
+# 必ず守ること
+- 記号や略語(TP、FN、Recallなど)は、初めて出てきたときに一行で説明すること
+- 事前に決めた学習/テスト分割をそのまま使うこと(再分割しない)
+- 前処理(標準化・代替値の計算)は学習データだけで行うこと(データリーク禁止)
+- データ拡張(SMOTEなど偽の行を作る手法)は使わないこと。不均衡は class_weight や閾値で扱うこと
+- すべてのスコアはベースライン(&quot;全員請求なし&quot;：正解率98.5%、再現率0%)と一緒に述べること
+- コードは Google Colab でそのまま実行でき、random_state=42 を固定すること
+- 私が変更する行には # [変更] とコメントを付けること
+
+# 回答の形式
+1) 一段落の要約  2) 段階的な説明(たとえ話を一つ含める)  3) 実行するコード  4) 結果の読み方  5) 自分で確認するための質問2つ</pre></div><div class="btns"><button class="btn small" data-copy="prompt-4">プロンプトをコピー</button><button class="btn small" data-save="prompt-4" data-name="ai_prompt_4.txt">.txt をダウンロード</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>用語集<span class="en">Glossary</span></h2><p>たとえで先に、意味はそのあと。</p></div><div class="body"><dl class="gloss"><div><dt>スコア・確率</dt><dd><i>順番を付ける番号札。</i>モデルが顧客ごとに付ける請求リスクの度合い。</dd></div><div><dt>閾値</dt><dd><i>合格ライン。</i>このスコア以上なら請求リスクと判定。下げると審査の割合が上がる。</dd></div><div><dt>審査の割合</dt><dd><i>ふるいにかける量。</i>請求リスクと判定された顧客の割合。</dd></div><div><dt>誤検知（FP）</dt><dd><i>空振り。</i>請求しない顧客を審査してしまったこと。</dd></div><div><dt>見逃し（FN）</dt><dd><i>取りこぼした真珠。</i>請求する顧客を低リスクとして通してしまったこと。</dd></div><div><dt>コスト行列</dt><dd><i>間違いごとに違う価格表。</i>見落とした請求1件と審査1件の相対単価。</dd></div><div><dt>交差検証</dt><dd><i>順番に模擬試験。</i>学習データを5つに分け、それぞれを残りで学習したモデルが採点する。</dd></div><div><dt>目標再現率</dt><dd><i>見落とさないという約束。</i>「請求者の80%は見つける」といった方針。</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a4">講師・チューターの方へ → 教育者用の正解（4編）：正解・採点基準・講義のコメント</a>
+<div class="card"><h3>執筆 · 安相善（(株)M-Robo 代表）</h3><p class="cap">(株)M-Robo 代表。金融・保険データとAIを現場で使う方法を、ボタンを押すだけで真似できる教材にしています。</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>お疲れさまでした！</h2>
+<img class="scene" src="assets/s4.webp" alt="三つのダイヤルと秤の前で、見落とした請求と審査の仕事を天秤にかけるアシスタント" width="1440" height="800" loading="lazy">
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><ul><li>閾値（審査の割合）はモデルではなく人が決めるダイヤルだ</li><li>最適点はコスト単価によって動く：50:1なら約13%、100:1なら約32.5%（ロジスティック）</li><li>正式には学習データの交差検証で決める：目標再現率80% → 閾値0.405</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>ダイヤルを一つずつしか変えないので、何が原因で変わったのかすぐ分かります。アバボットはコストのダイヤルだけ回したがっていましたが。</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>ショウジョウバエ研究員</b><p>ところでこの判定、計算式なしで紙一枚でできますか？現場にはPythonがないんです。私は手が小さいので電卓も押せません。</p></div></div></div>
+<div class="nav-eps"><a class="btn" href="3_five_models.html">← 前の編：モデル5つ、境界5つ</a><a class="btn" href="index.html">トップ画面</a><a class="btn primary" href="5_surrogate_tree.html">次の編：最良のモデルをまねる木 →</a></div></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念・方法・生物対応・主張・未解決の問いを一か所にまとめました。検索でき、項目を押すと隣接関係が見られ、「本文を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルにダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使います。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "4_threshold_lab", "nodes": [{"id": "lab:concept/threshold", "type": "Concept", "label": {"ko": "임계값", "en": "decision threshold", "ja": "閾値"}, "page": "4_threshold_lab", "anchor": "#formal", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "확률이 이 값을 넘으면 양성으로 부르는 기준.", "ja": "確率がこの値を超えたら陽性とみなす基準。"}}, {"id": "lab:metric/recall", "type": "Metric", "label": {"ko": "재현율", "en": "Recall", "ja": "再現率"}, "page": "4_threshold_lab", "anchor": "#robo-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 불량 중 잡은 비율.", "ja": "実際の不良品のうち捕まえた割合。"}}, {"id": "lab:metric/precision", "type": "Metric", "label": {"ko": "정밀도", "en": "Precision", "ja": "適合率"}, "page": "4_threshold_lab", "anchor": "#robo-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "불량이라 한 것 중 진짜 불량의 비율.", "ja": "不良と言ったもののうち本当に不良だった割合。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "4_threshold_lab", "anchor": "#help", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ja": "プロンプト"}, "page": "4_threshold_lab", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ja": "AIに何を作るかを伝える文章。"}}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation", "ja": "交差検証"}, "page": "4_threshold_lab", "anchor": "#formal", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기", "ja": "五つに分けて五回測る"}}, {"id": "lab:concept/confusion-matrix", "type": "Concept", "label": {"ko": "혼동 행렬", "en": "Confusion matrix", "ja": "混同行列"}, "page": "4_threshold_lab", "anchor": "#judge", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다.", "ja": "正解クラスとモデルが選んだクラスを表に数え、どんな誤りをしたかを示す。"}}, {"id": "lab:concept/train-test-split", "type": "Method", "label": {"ko": "학습/시험 나누기", "en": "Train-test split", "ja": "学習/テストの分割"}, "page": "4_threshold_lab", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "20%를 시험지로 봉인하고 80%로만 학습", "ja": "20%をテスト用に封印し、80%だけで学習する"}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)", "ja": "random_state（開始番号）"}, "page": "4_threshold_lab", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.", "ja": "無作為シャッフルの開始番号。同じ番号なら同じ結果が再現される。再現性のための道具であり、調整対象ではない。"}}, {"id": "lab:method/svm", "type": "Method", "label": {"ko": "SVM", "en": "support vector machine"}, "page": "4_threshold_lab", "anchor": "#make", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.", "ja": "二つのクラスの間の余白（マージン）が最大になる境界を探す分類アルゴリズム。"}}, {"id": "lab:concept/compensation", "type": "Concept", "label": {"ko": "보상", "en": "Compensation", "ja": "補償"}, "page": "4_threshold_lab", "anchor": "#formal", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/precision-recall", "type": "Topic", "label": {"ko": "정밀도·재현율", "en": "Precision and recall", "ja": "適合率・再現率"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ja": "プロンプティング"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation", "ja": "交差検証"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/confusion-matrix", "type": "Topic", "label": {"ko": "혼동 행렬", "en": "Confusion matrix", "ja": "混同行列"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split", "ja": "訓練・検証・テストの分割"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/svm", "type": "Topic", "label": {"ko": "서포트 벡터 머신", "en": "Support vector machine", "ja": "サポートベクターマシン"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/compensation", "type": "Topic", "label": {"ko": "보상", "en": "Compensation", "ja": "補償"}, "page": "4_threshold_lab", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:metric/recall", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#robo-4", "confidence": "medium"}, {"s": "lab:metric/precision", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#robo-4", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#help", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#formal", "confidence": "medium"}, {"s": "lab:concept/confusion-matrix", "p": "lab:broader", "o": "lab:topic/confusion-matrix", "anchor": "#judge", "confidence": "medium"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/svm", "p": "lab:broader", "o": "lab:topic/svm", "anchor": "#make", "confidence": "medium"}, {"s": "lab:concept/compensation", "p": "lab:broader", "o": "lab:topic/compensation", "anchor": "#formal", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:contrastsWith", "o": "lab:metric/precision", "anchor": "#robo-4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:metric/precision", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#robo-4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:metric/recall", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#robo-4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/threshold", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#formal", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/random-state", "p": "lab:partOf", "o": "lab:concept/train-test-split", "anchor": "#prompt", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:metric/precision", "p": "lab:contrastsWith", "o": "lab:metric/recall", "anchor": "#robo-4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4편 · 임계값과 비용 실험실 | 인슈어테크 #1","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델","schema:about":[{"@id":"lab:concept/threshold"},{"@id":"lab:metric/recall"},{"@id":"lab:metric/precision"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/threshold","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"임계값","@language":"ko"},{"@value":"decision threshold","@language":"en"}],"skos:definition":[{"@value":"확률이 이 값을 넘으면 양성으로 부르는 기준.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#formal","lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:metric/recall","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재현율","@language":"ko"},{"@value":"Recall","@language":"en"}],"skos:definition":[{"@value":"실제 불량 중 잡은 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#robo-4","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:contrastsWith":[{"@id":"lab:metric/precision"}],"lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:metric/precision","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도","@language":"ko"},{"@value":"Precision","@language":"en"}],"skos:definition":[{"@value":"불량이라 한 것 중 진짜 불량의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#robo-4","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:partOf":[{"@id":"lab:concept/confusion-matrix"}],"lab:contrastsWith":[{"@id":"lab:metric/recall"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#help","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#formal","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:concept/confusion-matrix","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"skos:definition":[{"@value":"정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#judge","lab:broader":[{"@id":"lab:topic/confusion-matrix"}],"skos:broader":[{"@id":"lab:topic/confusion-matrix"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"Train-test split","@language":"en"}],"skos:definition":[{"@value":"20%를 시험지로 봉인하고 80%로만 학습","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"4_threshold_lab","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#prompt","lab:partOf":[{"@id":"lab:concept/train-test-split"}]},{"@id":"lab:method/svm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SVM","@language":"ko"},{"@value":"support vector machine","@language":"en"}],"skos:definition":[{"@value":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#make","lab:broader":[{"@id":"lab:topic/svm"}],"skos:broader":[{"@id":"lab:topic/svm"}]},{"@id":"lab:concept/compensation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Compensation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#formal","lab:broader":[{"@id":"lab:topic/compensation"}],"skos:broader":[{"@id":"lab:topic/compensation"}]},{"@id":"lab:topic/precision-recall","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도·재현율","@language":"ko"},{"@value":"Precision and recall","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/confusion-matrix","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/svm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"서포트 벡터 머신","@language":"ko"},{"@value":"Support vector machine","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"},{"@id":"lab:topic/compensation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Compensation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"4_threshold_lab","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "4編・閾値とコストの実験室 | インシュアテック #1", "number": "05", "series": "AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/threshold", "lab:metric/recall", "lab:metric/precision", "lab:concept/training-development", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_01/4_threshold_lab.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 第4回 · 閾値とコスト実験室 | インシュアテック #1. AI(人工知能) x ビジネス #1 インシュアテック_01_分類モデル, v1.1.", "title_ko": "4편 · 임계값과 비용 실험실 | 인슈어테크 #1", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델", "suggestedCitation_ko": "안상선 (2026). 4편 · 임계값과 비용 실험실 | 인슈어테크 #1. AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델, v1.1.", "language": ["ja"], "translationOf": "4_threshold_lab.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>閾値とコストの実験室</b> · AI（人工知能）x ビジネス #1 インシュアテック_01_分類モデル</p><p>執筆 · 安相善（(株)M-Robo 代表）</p>
+<p><b>説明用のモデルであること：</b>このシリーズは公開学習用の旅行者保険データ（63,326件）をそのまま使います。仮のデータを作ったり、データを拡張したりはしません。ブラウザでの実習は教育用の実装なので、正式なコードと数字が少し違う場合があり、その場合はその場所で示します。実験室のスコアは3編の58特徴量モデルが試験データに付けた実際のスコアで、スコアが同じ顧客は行の順番で並べました（0.5%刻み）。</p><p><b>注意：</b>教育用の例であり、保険加入・保険料・補償についての助言ではありません。実際の保険審査や保険料の算定は監督規則と数理の基準に従います。特定の集団に不利になる特性（例：性別・年齢）の使用は禁止または制限される場合があります。</p>
+<p><b>データ：</b>公開の学習用 Travel Insurance データ（<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">原本 CSV</a>）· 学習/テストの分け方 <a href="data/split.csv">data/split.csv</a></p>
+<p><b>参考：</b>scikit-learn User Guide（Nearest Neighbors、SVM、Linear Models、Decision Trees、Model evaluation）· プレイブック「インタラクティブ教育HTMLシリーズ制作プレイブック v3」</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a> — 出典表記の例：「AI（人工知能）× ビジネス #1 インシュアテック_01_分類モデル、執筆 · 安相善（(株)M-Robo 代表）、CC BY-NC 4.0」</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-01/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>正解です。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>もう一度考えてみてください。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='直接選択してコピーしてください'})}catch(e){btn.textContent='直接選択してコピーしてください'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 共通コードをダウンロード（Colab）','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">判定：請求なし</div><div class="h">判定：請求リスク</div>\n <div class="h rh">実際：未請求</div><div class="c ok"><b>${nf(m.tn)}</b><span>正常通過</span></div><div class="c"><b>${nf(m.fp)}</b><span>追加審査（誤検知）</span></div>\n <div class="h rh">実際：請求</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ 見逃した請求</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>見つけた請求</span></div>`}
+
+const D={"lab":{"cap":{"knn":[0,5,8,12,13,17,22,29,34,41,43,44,46,51,54,56,57,60,62,62,64,66,68,73,74,79,86,87,88,90,91,92,94,97,98,99,102,102,102,102,102,102,102,103,103,104,105,105,108,109,109,111,114,114,115,115,115,116,116,116,116,116,116,117,118,118,119,121,121,122,122,122,122,122,122,124,124,124,127,129,130,130,131,131,131,133,135,135,135,135,135,135,135,136,136,137,139,139,139,139,142,142,142,142,142,142,142,142,143,143,143,144,146,146,147,147,147,147,148,148,148,149,150,150,150,150,150,151,151,151,152,153,153,153,153,153,153,154,154,154,154,154,154,154,154,156,157,157,158,158,159,160,160,160,161,161,162,162,163,163,164,164,164,164,165,165,167,168,168,168,170,170,171,171,171,171,171,171,171,173,173,173,173,173,174,175,176,178,178,179,180,180,181,181,181,182,183,183,185,185,185],"svc":[0,0,2,5,10,21,25,32,36,39,41,47,51,57,58,61,65,67,72,77,79,84,90,93,95,101,104,104,106,108,109,111,116,121,122,126,128,132,135,136,136,136,139,140,141,144,144,145,146,146,147,147,148,150,150,151,152,153,153,153,153,154,154,155,155,156,156,157,157,158,158,160,160,161,161,161,161,162,162,162,163,164,164,164,164,164,164,164,164,164,164,164,164,164,164,164,165,165,165,167,168,168,168,169,169,169,169,169,169,169,169,171,171,171,171,172,172,173,173,174,174,174,174,174,175,175,176,177,177,177,177,177,177,178,178,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,180,180,180,180,181,181,181,181,182,182,182,182,183,183,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,185,185,185,185,185,185,185,185,185,185,185,185,185,185,185,185],"lsvm":[0,6,14,24,28,33,38,43,47,52,55,64,70,75,80,85,89,89,96,101,108,112,117,118,119,120,120,120,122,123,123,126,127,128,129,130,130,130,131,131,133,133,135,137,137,139,139,140,142,142,143,145,145,147,148,148,149,149,149,150,150,150,151,154,154,155,156,156,156,156,157,157,157,158,158,159,160,160,160,160,161,161,162,162,163,166,166,166,166,166,168,168,168,170,172,172,172,172,173,173,173,173,173,173,173,173,173,173,173,173,174,174,174,175,175,175,176,176,176,176,176,176,176,176,176,176,176,176,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,178,178,178,178,178,178,178,178,179,179,179,180,180,180,180,180,180,180,180,180,180,180,180,181,181,181,181,181,181,182,183,183,183,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,185,185,185,185,185,185,185],"lr":[0,7,14,25,29,32,39,44,50,54,57,66,70,76,81,87,90,92,95,98,104,110,115,117,118,119,121,121,121,122,124,126,126,128,129,130,130,130,131,131,133,134,135,137,137,139,139,140,142,143,145,146,147,147,147,149,149,150,151,151,152,153,154,154,154,156,156,156,156,156,156,157,157,157,158,158,158,160,160,160,162,163,163,163,164,164,165,165,166,166,167,168,168,169,169,171,173,173,173,173,173,173,173,173,173,173,174,174,174,174,174,174,175,175,175,175,175,176,176,176,176,176,176,176,176,176,176,176,176,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,177,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,179,180,180,180,180,180,180,183,183,183,183,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,185,185,185,185,185,185],"dt":[0,6,19,26,32,36,40,44,49,54,62,68,73,73,77,81,84,87,93,96,100,102,104,110,113,116,117,119,121,122,123,123,124,124,126,127,127,131,131,132,133,133,133,133,133,134,134,135,135,135,136,136,136,136,137,138,140,141,143,143,145,146,146,146,147,147,148,148,148,149,149,150,151,151,152,153,154,154,156,157,157,157,157,157,159,159,160,160,162,162,162,163,163,163,163,165,165,166,166,166,166,167,167,167,167,167,167,167,168,168,170,170,171,171,171,171,171,171,172,172,172,172,172,172,173,173,173,173,173,173,173,174,174,174,175,175,175,176,176,177,177,177,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,178,179,179,179,179,179,179,179,180,180,183,183,184,184,185]},"step":0.5,"n":12666,"claims":185,"default_flag":{"knn":0.16729827885678195,"svc":0.213484920258961,"lsvm":0.19469445760303175,"lr":0.20953734407074057,"dt":0.1716406126638244},"lr_tuned_flag":0.29772619611558504,"lr_tuned_thr":0.4048838710251239},"models":[["lr","ロジスティック"],["svc","SVC (RBF)"],["lsvm","線形SVM"],["dt","決定木"],["knn","KNN"]]};
+const LB=D.lab,N=LB.n,C=LB.claims,NAMES=Object.fromEntries(D.models);let M='lr';const REC=[];
+const MCAP={lr:'ロジスティック：確率を出すモデル。第3回 ROC-AUC 0.839 (同率1位)。',svc:'SVC (RBF)：スコアは境界までの距離。ROC-AUC 0.825。',lsvm:'線形SVM：スコアは直線までの距離。ROC-AUC 0.839。',dt:'決定木 (深さ6)：スコアは葉の請求割合なので、同じスコアが多くなります。ROC-AUC 0.818。',knn:'KNN (K=15)：スコアは近傍15人のうち請求の割合(0、1/15、2/15 …)なので、同じスコアが非常に多くなります。ROC-AUC 0.691。'};
+function stateAt(m,qi){const cap=LB.cap[m][qi];const k=Math.round(qi*LB.step/100*N);return {tp:cap,fp:k-cap,fn:C-cap,tn:N-k-(C-cap),k}}
+function cost(s,cm,cr){return s.fn*cm+s.k*cr}
+function dials(){return {m:M,q:+document.getElementById('d-q').value,cm:+document.getElementById('d-cm').value,cr:+document.getElementById('d-cr').value}}
+function bestQ(m,cm,cr){let b=0,bc=1e18;for(let i=0;i<LB.cap[m].length;i++){const c=cost(stateAt(m,i),cm,cr);if(c<bc){bc=c;b=i}}return b}
+function drawCost(){const d=dials(),cv=document.getElementById('cost-cv');const {c,w,h}=prep(cv,220);const L=58,R=10,T=10,B=30;const n=121;
+ const cs=[];for(let i=0;i<n;i++)cs.push(cost(stateAt(d.m,i),d.cm,d.cr));const base=C*d.cm;const mx=Math.max(base,...cs)*1.05;
+ const X=i=>L+i/(n-1)*(w-L-R),Y=v=>T+(1-v/mx)*(h-T-B);c.fillStyle=cssv('--surface');c.fillRect(0,0,w,h);c.font='11px '+cssv('--f-body');
+ c.strokeStyle=cssv('--grid');c.fillStyle=cssv('--muted');c.textAlign='right';const st=Math.pow(10,Math.floor(Math.log10(mx/4)));const st2=mx/st>20?st*5:mx/st>8?st*2:st;
+ for(let v=0;v<=mx;v+=st2){c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-R,Y(v));c.stroke();c.fillText(nf(v),L-4,Y(v)+4)}
+ c.textAlign='center';[0,10,20,30,40,50].forEach(p=>c.fillText(p+'%',X(p*2),h-12));c.textAlign='right';c.fillText('審査割合 →',w-R,h-1);
+ c.strokeStyle=cssv('--ink');c.setLineDash([4,4]);c.beginPath();c.moveTo(L,Y(base));c.lineTo(w-R,Y(base));c.stroke();c.setLineDash([]);c.fillStyle=cssv('--ink');c.textAlign='left';c.fillText('ベースライン '+nf(base),L+4,Y(base)-4);
+ c.strokeStyle=cssv('--c-claim');c.lineWidth=2;c.beginPath();cs.forEach((v,i)=>{i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v))});c.stroke();c.lineWidth=1;
+ const bq=bestQ(d.m,d.cm,d.cr);c.fillStyle=cssv('--c-4');c.beginPath();c.arc(X(bq),Y(cs[bq]),5,0,7);c.fill();
+ c.fillStyle=cssv('--ink');c.strokeStyle=cssv('--surface');c.lineWidth=2;c.beginPath();c.arc(X(d.q),Y(cs[d.q]),6,0,7);c.fill();c.stroke();c.lineWidth=1;
+ document.getElementById('cost-cap').innerHTML='黒い点 = 現在の設定 ('+(d.q*LB.step).toFixed(1)+'%, '+nf(cs[d.q])+') · 緑の点 = 最小コストの位置 (<b>'+(bq*LB.step).toFixed(1)+'%</b>, '+nf(cs[bq])+') · 点線 = ベースライン(誰も審査しない)。';
+ window._costs=cs;const tip=document.getElementById('cost-tip');cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),mx2=ev.clientX-r.left;const i=Math.round((mx2-L)/(w-L-R)*(n-1));if(i<0||i>=n){tip.hidden=true;return}tip.hidden=false;tip.style.left=X(i)+'px';tip.style.top=Y(cs[i])+'px';const s=stateAt(d.m,i);tip.textContent=(i*LB.step).toFixed(1)+'% · コスト '+nf(cs[i])+' · 見つけた請求 '+s.tp};cv.onmouseleave=()=>tip.hidden=true}
+const FACE={smile:'微笑み',curious:'興味津々',surprised:'驚き',worried:'困惑',proud:'得意げ'};
+function update(){const d=dials();const s=stateAt(d.m,d.q);
+ document.getElementById('d-qv').textContent=(d.q*LB.step).toFixed(1)+'% ('+nf(s.k)+'人)';document.getElementById('d-cmv').textContent=d.cm;document.getElementById('d-crv').textContent=d.cr;
+ document.getElementById('d-qnote').textContent='このモデルの既定の閾値は審査 '+(LB.default_flag[d.m]*100).toFixed(1)+'% の位置です。';
+ document.getElementById('cm4').innerHTML=cmHTML(s);
+ setBar(document.getElementById('l-rec'),s.tp/C,0);setBar(document.getElementById('l-prec'),s.k?s.tp/s.k:0,C/N);setBar(document.getElementById('l-flag'),s.k/N,null);
+ const now=cost(s,d.cm,d.cr),base=C*d.cm,all=N*d.cr+0;document.getElementById('c-now').textContent=nf(now);document.getElementById('c-base').textContent=nf(base);document.getElementById('c-all').textContent=nf(all);
+ document.getElementById('model-cap').textContent=MCAP[d.m];drawCost();
+ const rec=s.tp/C,fl=s.k/N;let face='curious',line='もう少し動かしてみましょうか。コスト曲線の一番低い点を探してみましょう。';
+ if(fl>0.5){face='surprised';line='半分以上を審査すると、支払センターの人手が足りません！'}else if(rec<0.3){face='worried';line='見逃した請求が多すぎます… 審査割合を少し上げてみましょうか？'}else if(now<base*0.6){face='proud';line='ベースラインより総コストが '+Math.round((1-now/base)*100)+'% 減りました！'}
+ document.getElementById('bomi-face').textContent=FACE[face];document.getElementById('bomi-react').querySelector('.av').dataset.face=face;document.getElementById('bomi-img').src='assets/av_bomi_'+face+'.webp';document.getElementById('bomi-line').textContent=line;
+ robo('robo-4',fl>0.5?'confused':(now>=base?'wrong':(now<base*0.6?'success':'thinking')))}
+['d-q','d-cm','d-cr'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>{M=b.dataset.model;document.querySelectorAll('[data-model]').forEach(x=>x.setAttribute('aria-pressed',x===b));update()}));
+document.getElementById('go-default').addEventListener('click',()=>{document.getElementById('d-q').value=Math.round(LB.default_flag[M]*100/LB.step);update()});
+document.getElementById('go-tuned').addEventListener('click',()=>{M='lr';document.querySelectorAll('[data-model]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.model==='lr'));document.getElementById('d-q').value=Math.round(LB.lr_tuned_flag*100/LB.step);update()});
+document.getElementById('go-best').addEventListener('click',()=>{const d=dials();document.getElementById('d-q').value=bestQ(d.m,d.cm,d.cr);update()});
+function renderRec(){const tb=document.getElementById('rec-body');if(!REC.length){tb.innerHTML='<tr><td colspan="10" class="cap">まだ記録がありません。ダイヤルを合わせて「この設定を記録する」を押してください。</td></tr>';return}
+ tb.innerHTML=REC.map((r,i)=>{let ch='—';if(i>0){const p=REC[i-1];const n=['m','q','cm','cr'].filter(k=>p[k]!==r[k]).length;ch=n===1?'<span class="pill pass">1個</span>':n===0?'<span class="pill warn">0個 (同じ設定)</span>':'<span class="pill fail">'+n+'個 · 一度に一つだけ！</span>'}
+  return `<tr><td class="r">${i+1}</td><td>${NAMES[r.m]}</td><td class="r">${(r.q*LB.step).toFixed(1)}%</td><td class="r">${r.cm}</td><td class="r">${r.cr}</td><td class="r">${r.rec.toFixed(3)}</td><td class="r">${r.prec.toFixed(3)}</td><td class="r">${nf(r.cost)}</td><td class="r">${(r.cost/r.base*100).toFixed(0)}%</td><td>${ch}</td></tr>`}).join('')}
+document.getElementById('rec-add').addEventListener('click',()=>{const d=dials(),s=stateAt(d.m,d.q);REC.push({...d,rec:s.tp/C,prec:s.k?s.tp/s.k:0,cost:cost(s,d.cm,d.cr),base:C*d.cm});renderRec()});
+document.getElementById('rec-clear').addEventListener('click',()=>{REC.length=0;renderRec()});
+renderRec();update();onTheme(drawCost);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -251,6 +251,7 @@ footer .wrap{display:grid;gap:8px}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="2_data_cleaning.html"><link rel="alternate" hreflang="en" href="2_data_cleaning.en.html"><link rel="alternate" hreflang="zh-CN" href="2_data_cleaning.zh.html"><link rel="alternate" hreflang="ja" href="2_data_cleaning.ja.html"><link rel="alternate" hreflang="uz" href="2_data_cleaning.uz.html"><link rel="alternate" hreflang="ru" href="2_data_cleaning.ru.html"><link rel="alternate" hreflang="vi" href="2_data_cleaning.vi.html"><link rel="alternate" hreflang="x-default" href="2_data_cleaning.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -485,33 +486,33 @@ Duration                  -2.0      4881.0        49.32      101.79        1.0  
 Net_Sales               -389.0       810.0        40.70       48.85     -112.0     399.60       40.70      47.79
 Commision_in_value         0.0       283.5         9.81       19.80        0.0     186.71        9.78      19.51
 Age                        0.0       118.0        39.97       14.02        0.0      88.00       38.70      10.02
-rows before/after: 63326 63326</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>Учимся с ИИ<span class="en">AI tutor prompt</span></h2><p>Вставьте это в ChatGPT, Claude, Gemini и т. п. Менять нужно только то, что в [ ].</p></div><div class="body"><div class="prompt"><pre id="prompt-2"># 역할
-당신은 보험 데이터 분석을 가르치는 친절한 튜터입니다. 저는 「AI(인공지능) x 비즈니스 #1 인슈어테크_01_분류모델」 2편 「지우지 말고 고친다: 결측값과 이상치」을 공부하고 있습니다.
+rows before/after: 63326 63326</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>Учимся с ИИ<span class="en">AI tutor prompt</span></h2><p>Вставьте это в ChatGPT, Claude, Gemini и т. п. Менять нужно только то, что в [ ].</p></div><div class="body"><div class="prompt"><pre id="prompt-2"># Роль
+Вы — дружелюбный наставник по анализу страховых данных. Я изучаю «AI (искусственный интеллект) x Бизнес #1 InsurTech_01_Модели классификации», часть 2 «Не удаляем, а исправляем: пропуски и выбросы».
 
-# 배경
-- 데이터: 공개 학습용 여행자보험 데이터 63,326건 (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv)
-- 열: Agency(판매점) · Agency Type(판매점 형태) · Distribution Channel(판매 채널) · Product Name(상품) · Duration(보험 기간, 일) · Destination(여행 국가) · Net Sales(순매출, 음수=환불) · Commision (in value)(수수료) · Gender(성별, 71% 결측) · Age(나이) · Claim(보험금 청구 Yes/No = 맞힐 대상)
-- 청구(Claim=Yes)는 927건(1.46%)뿐인 불균형 데이터입니다.
-- 학습/시험 나누기는 층화 80:20, random_state=42 로 미리 정해져 있습니다(시험 12,666건, 청구 185건).
-- 내 수준: [예: 파이썬은 조금, 통계는 처음]
+# Контекст
+- Данные: учебный открытый набор данных о туристическом страховании, 63 326 записей (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv)
+- Столбцы: Agency (агентство) · Agency Type (тип агентства) · Distribution Channel (канал продаж) · Product Name (продукт) · Duration (срок страхования, дни) · Destination (страна поездки) · Net Sales (чистые продажи, отрицательное = возврат) · Commision (in value) (комиссия) · Gender (пол, 71% пропусков) · Age (возраст) · Claim (выплата: Yes/No = целевой признак)
+- Выплаты (Claim=Yes) — всего 927 записей (1,46%), данные несбалансированы.
+- Разбиение на обучение/тест: стратифицированное 80:20, random_state=42 задано заранее (тест 12 666 записей, выплат 185).
+- Мой уровень: [например: Python немного, статистику — впервые]
 
-# 해 줄 일
-1. Gender 결측(71%)을 삭제/최빈값/Unknown 으로 처리했을 때 남는 행과 청구율을 비교해 주세요.
-2. IQR 기준과 업무 기준(Duration ≤ 0, Age 118)의 이상치 개수를 비교해 주세요.
-3. 중앙값 대체·윈저라이징을 학습 데이터 기준으로 하는 코드를 보여 주세요.
-4. 불균형을 증강 없이 class_weight 로 다루는 원리를 설명해 주세요.
+# Что нужно сделать
+1. Сравните, сколько строк остаётся и какова доля выплат, если пропуски в Gender (71%) удалить / заменить модой / отметить как Unknown.
+2. Сравните количество выбросов по критерию IQR и по бизнес-критериям (Duration ≤ 0, Age 118).
+3. Покажите код, который заменяет пропуски медианой и делает винсоризацию, рассчитывая границы только по обучающим данным.
+4. Объясните принцип работы class_weight для несбалансированных данных без аугментации.
 
-# 반드시 지킬 것
-- 기호나 약어(TP, FN, Recall 등)는 처음 나올 때 한 줄로 설명하기
-- 미리 정한 학습/시험 나누기를 그대로 쓰기 (다시 나누지 않기)
-- 전처리(표준화·대체값 계산)는 학습 데이터로만 하기 (데이터 누수 금지)
-- 데이터 증강(SMOTE 등 가짜 행 만들기)은 쓰지 않기. 불균형은 class_weight 나 임계값으로 다루기
-- 모든 점수는 기준선(&quot;모두 청구 없음&quot;: 정확도 98.5%, 재현율 0%)과 함께 말하기
-- 코드는 Google Colab 에서 바로 실행되게, random_state=42 고정
-- 내가 바꿀 줄에는 # [변경] 주석 달기
+# Обязательно соблюдать
+- Обозначения и сокращения (TP, FN, Recall и т.п.) при первом появлении объяснять в одной строке
+- Использовать заранее заданное разбиение на обучение/тест (не перемешивать заново)
+- Предобработку (стандартизацию, расчёт заполняющих значений) вести только по обучающим данным (никакой утечки данных)
+- Не использовать аугментацию (синтетические строки, например SMOTE). Дисбаланс обрабатывать через class_weight или порог
+- Все показатели давать вместе с базовой моделью «выплат не будет» (точность 98,5%, полнота 0%)
+- Код должен запускаться в Google Colab без правок, random_state=42 зафиксирован
+- У строк, которые мне менять, добавить комментарий # [변경]
 
-# 답변 형식
-1) 한 문단 요약  2) 단계별 설명(비유 하나 포함)  3) 실행할 코드  4) 결과를 읽는 법  5) 내가 스스로 확인할 질문 2개</pre></div><div class="btns"><button class="btn small" data-copy="prompt-2">Скопировать промпт</button><button class="btn small" data-save="prompt-2" data-name="ai_prompt_2.txt">Скачать .txt</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>Глоссарий<span class="en">Glossary</span></h2><p>Сначала аналогия, потом смысл.</p></div><div class="body"><dl class="gloss"><div><dt>Пропуск</dt><dd><i>Пустая ячейка.</i> Значение не записано. NaN.</dd></div><div><dt>Заполнение модой</dt><dd><i>Заполнить пустоту самым частым ответом.</i> Здесь это M. Если пустых много, меняется характер группы.</dd></div><div><dt>Оставить категорией</dt><dd><i>«Не знаю» — тоже ответ.</i> Пропуск оставляется отдельной категорией, например Unknown.</dd></div><div><dt>IQR</dt><dd><i>Ширина середины.</i> Q3 − Q1. Частое правило: значения дальше 1,5×IQR считаются выбросами.</dd></div><div><dt>Бизнес-правило</dt><dd><i>Невозможное значение в реальности.</i> Срок страховки 0 дней и меньше, возраст 118 лет — выбросы, заданные правилом.</dd></div><div><dt>Замена медианой</dt><dd><i>Заменить серединным значением.</i> Меньше зависит от экстремумов, чем среднее.</dd></div><div><dt>Винзоризация</dt><dd><i>Прижать к границам.</i> Значения за пределами границ фиксируются на границе. Строка остаётся.</dd></div><div><dt>Аугментация данных</dt><dd><i>Создание поддельных строк.</i> SMOTE и подобные. В этом цикле не используется.</dd></div><div><dt>Веса классов</dt><dd><i>Разный штраф за ошибки.</i> class_weight. Ошибка на редком классе штрафуется сильнее.</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a2">Для преподавателя или наставника → ответы для преподавателя (выпуск 2): ответы · критерии · подсказки для занятия</a>
+# Формат ответа
+1) Краткое резюме в одном абзаце  2) Пошаговое объяснение (с одной аналогией)  3) Код для запуска  4) Как читать результат  5) Два вопроса, чтобы проверить себя</pre></div><div class="btns"><button class="btn small" data-copy="prompt-2">Скопировать промпт</button><button class="btn small" data-save="prompt-2" data-name="ai_prompt_2.txt">Скачать .txt</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>Глоссарий<span class="en">Glossary</span></h2><p>Сначала аналогия, потом смысл.</p></div><div class="body"><dl class="gloss"><div><dt>Пропуск</dt><dd><i>Пустая ячейка.</i> Значение не записано. NaN.</dd></div><div><dt>Заполнение модой</dt><dd><i>Заполнить пустоту самым частым ответом.</i> Здесь это M. Если пустых много, меняется характер группы.</dd></div><div><dt>Оставить категорией</dt><dd><i>«Не знаю» — тоже ответ.</i> Пропуск оставляется отдельной категорией, например Unknown.</dd></div><div><dt>IQR</dt><dd><i>Ширина середины.</i> Q3 − Q1. Частое правило: значения дальше 1,5×IQR считаются выбросами.</dd></div><div><dt>Бизнес-правило</dt><dd><i>Невозможное значение в реальности.</i> Срок страховки 0 дней и меньше, возраст 118 лет — выбросы, заданные правилом.</dd></div><div><dt>Замена медианой</dt><dd><i>Заменить серединным значением.</i> Меньше зависит от экстремумов, чем среднее.</dd></div><div><dt>Винзоризация</dt><dd><i>Прижать к границам.</i> Значения за пределами границ фиксируются на границе. Строка остаётся.</dd></div><div><dt>Аугментация данных</dt><dd><i>Создание поддельных строк.</i> SMOTE и подобные. В этом цикле не используется.</dd></div><div><dt>Веса классов</dt><dd><i>Разный штраф за ошибки.</i> class_weight. Ошибка на редком классе штрафуется сильнее.</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a2">Для преподавателя или наставника → ответы для преподавателя (выпуск 2): ответы · критерии · подсказки для занятия</a>
 <div class="card"><h3>Текст · Ан Сансун (генеральный директор M-Robo)</h3><p class="cap">Генеральный директор M-Robo. Делаем учебные материалы, где показываем, как применять ИИ к финансовым и страховым данным, нажимая кнопки.</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>Спасибо за работу!</h2>
 <img class="scene" src="assets/s2.webp" alt="Помощник, который чинит сумку вместо того, чтобы её выбросить, и доктор, изучающий чек через лупу" width="1440" height="800" loading="lazy">
 <div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Доктор<span class="npc" title="NPC">NPC</span></b><ul><li>Удалив, теряем информацию: у группы с пропуском пола доля выплат 0,64%, это другой мир</li><li>IQR — редкие значения, бизнес-правило — невозможные значения. Исправляем только невозможные</li><li>Не аугментируем. Дисбаланс решаем через class_weight и порог</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Ассистент</b><p>Пустота тоже информация — признаю. Кнопку удаления я у бухгалтера конфисковал.</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Исследователь-дрозофила</b><p>Раз данные чистые… сколько моделей приведёте? Пять? Возьмите и меня.</p></div></div></div>
@@ -578,7 +579,9 @@ document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('
 // ---------- 막대 (기준선 포함) ----------
 function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
 // ---------- 혼동행렬 ----------
-function cmHTML(m){return `<div></div><div class="h">Решение: заявки нет</div><div class="h">Решение: риск заявки</div>\n <div class="h rh">Реально без заявки</div><div class="c ok"><b>${nf(m.tn)}</b><span>Пропущен без проверки</span></div><div class="c"><b>${nf(m.fp)}</b><span>Дополнительная проверка (ложная тревога)</span></div>\n <div class="h rh">Реально с заявкой</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ Пропущенная заявка</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>Найденная заявка</span></div>`}
+function cmHTML(m){return `<div></div><div class="h">Решение: заявки нет</div><div class="h">Решение: риск заявки</div>
+ <div class="h rh">Реально без заявки</div><div class="c ok"><b>${nf(m.tn)}</b><span>Пропущен без проверки</span></div><div class="c"><b>${nf(m.fp)}</b><span>Дополнительная проверка (ложная тревога)</span></div>
+ <div class="h rh">Реально с заявкой</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ Пропущенная заявка</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>Найденная заявка</span></div>`}
 
 const D={"g":{"mode":"M","delete":{"rows":18219,"claims":639},"mode_fill":{"F":{"rows":8872,"rate":3.9},"M":{"rows":54454,"rate":1.07}},"unknown":{"F":{"rows":8872,"rate":3.9},"M":{"rows":9347,"rate":3.13},"Unknown":{"rows":45107,"rate":0.64}},"total_rows":63326,"total_claims":927},"iqr":{"1.0":{"Duration":7390,"Net_Sales":8657,"Commision_in_value":8949,"Age":12596},"1.5":{"Duration":5566,"Net_Sales":5543,"Commision_in_value":7063,"Age":7422},"2.0":{"Duration":4557,"Net_Sales":4440,"Commision_in_value":5788,"Age":4352},"3.0":{"Duration":3278,"Net_Sales":2609,"Commision_in_value":3924,"Age":2113}},"age":{"bins":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120],"before":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,25133,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,984,0],"after":[7,5,4,5,12,11,13,27,45,124,525,1046,1414,2052,2478,4004,2194,3379,26117,1831,1621,1609,1620,1527,3053,1216,1196,1052,1067,875,707,547,475,378,323,241,163,107,71,61,44,35,29,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"dur":{"labels":["≤0","1–7","8–14","15–30","31–60","61–120","121–365","366–731",">731"],"before":[66,12109,11293,14088,12071,8176,4194,1314,15],"after":[0,12109,11293,14154,12071,8176,4194,1329,0]}};
 // ---------- 방법 1: 결측값 ----------
